@@ -1,26 +1,13 @@
-/* DAYLINE workspace refresh — safe progressive enhancement */
+/* DAYLINE workspace interactions and Kawasaki label */
 (()=>{
- "use strict";const $=s=>document.querySelector(s),main=$("main.screen"),header=main?.querySelector(".topbar"),dashboard=main?.querySelector(".dashboard");
- if(!main||!header||!dashboard||$("#dayline-nav"))return;
- const pick=s=>main.querySelector(s),clock=pick(".clock-card"),weather=pick(".weather-card"),news=pick(".news-card"),calendar=pick(".calendar-card"),market=pick(".market-card"),disaster=pick(".disaster-card"),side=pick(".side-stack"),lower=pick(".lower-grid");
- if(!clock||!weather||!news||!disaster)return;
- const items=[["clock","CLOCK","現在時刻"],["daily","DAILY","今日の情報"],["timeline","TIMELINE","時間軸"],["safety","SAFETY","防災情報"],["world","WORLD","世界時計"],["settings","SETTINGS","設定"]];
- const nav=document.createElement("nav");nav.id="dayline-nav";nav.setAttribute("aria-label","DAYLINE navigation");const pages=document.createElement("div");pages.id="dayline-pages";const map={},buttons={};
- function page(id,title,desc){const p=document.createElement("section");p.className="dayline-page";const h=document.createElement("div");h.className="dayline-page-head";h.innerHTML='<div><div class="dayline-page-kicker">DAYLINE / '+id.toUpperCase()+'</div><h1 class="dayline-page-title">'+title+'</h1></div><div class="dayline-page-description">'+desc+'</div>';p.append(h);pages.append(p);map[id]=p;return p}
- const pc=page("clock","現在時刻","JAPAN STANDARD TIME · ASIA / TOKYO"),pd=page("daily","今日の情報","WEATHER · NEWS · CALENDAR"),pt=page("timeline","24時間の時間軸","一日の進み具合をJSTで表示します。"),ps=page("safety","防災・安全情報","公式情報の確認を補助します。"),pw=page("world","世界時計","WORLD TIME · DAILY OVERVIEW"),pset=page("settings","設定","DISPLAY · NOTIFICATIONS · SCHEDULE");
- pc.append(clock);const dg=document.createElement("div");dg.className="dayline-grid";dg.append(weather,news);if(calendar)dg.append(calendar);if(market)dg.append(market);pd.append(dg);
- const sg=document.createElement("div");sg.className="dayline-grid";sg.append(disaster);ps.append(sg);
- if(side){const wg=document.createElement("div");wg.className="dayline-grid";[...side.children].forEach(x=>wg.append(x));pw.append(wg)}
- if(lower){[...lower.children].forEach(x=>pw.append(x));lower.remove()}
- const large=document.createElement("div");large.className="timeline-large";large.innerHTML='<div class="timeline-head"><span>24-HOUR TIMELINE</span><strong data-now>--:--:-- JST</strong></div><div class="timeline-rail"><div class="timeline-rail-fill"></div><div class="timeline-rail-dot"></div></div><div class="timeline-marks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="timeline-summary"><div><div class="dayline-page-kicker">ELAPSED TODAY</div><strong data-elapsed>--%</strong></div><div><div class="dayline-page-kicker">REMAINING</div><strong data-left>--%</strong></div></div>';pt.append(large);pt.append(Object.assign(document.createElement("p"),{className:"dayline-note",textContent:"日本標準時（JST）を基準に自動更新されます。"}));
- const settings=document.createElement("div");settings.className="settings-panel";pset.append(settings);const action=document.createElement("div");action.className="settings-actions";settings.append(action);["sound-enable","settings-button","notify-button"].forEach(id=>{const el=document.getElementById(id);if(el)action.append(el)});const ds=document.getElementById("disaster-settings");if(ds)settings.append(ds);
- const note=document.createElement("p");note.className="dayline-note";note.textContent="防災情報は補助情報です。緊急時は気象庁・自治体の公式情報とスマートフォンの緊急速報を優先してください。";ps.append(note);
- items.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>show(id));nav.append(b);buttons[id]=b});
- header.after(nav);nav.after(pages);dashboard.id="dayline-original-dashboard";const footer=main.querySelector(".footer");if(footer)pages.after(footer);
- function show(id){Object.entries(map).forEach(([k,p])=>{p.classList.toggle("is-active",k===id);p.setAttribute("aria-hidden",String(k!==id));buttons[k].setAttribute("aria-current",String(k===id))});try{localStorage.setItem("dayline_active_page",id)}catch{}pages.scrollTop=0}
- function tick(){const now=new Date(),parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now),v=k=>Number(parts.find(x=>x.type===k)?.value||0),pct=(v("hour")*3600+v("minute")*60+v("second"))/86400*100;large.querySelector("[data-now]").textContent=parts.filter(x=>["hour","minute","second"].includes(x.type)).map(x=>x.value).join(":")+" JST";large.querySelector(".timeline-rail-fill").style.width=pct+"%";large.querySelector(".timeline-rail-dot").style.left=pct+"%";large.querySelector("[data-elapsed]").textContent=pct.toFixed(1)+"%";large.querySelector("[data-left]").textContent=(100-pct).toFixed(1)+"%"}
- tick();setInterval(tick,1000);let initial="clock";try{const s=localStorage.getItem("dayline_active_page");if(map[s])initial=s}catch{}show(initial);
- const nativeFetch=window.fetch.bind(window);window.fetch=(input,init)=>{try{const u=new URL(typeof input==="string"?input:input.url,location.href);if(u.hostname==="api.open-meteo.com"&&u.pathname==="/v1/forecast"){u.searchParams.set("latitude","35.5308");u.searchParams.set("longitude","139.7036");return nativeFetch(u.toString(),init)}}catch{}return nativeFetch(input,init)};
+ const nav=document.getElementById("dayline-nav"),pages=document.getElementById("dayline-pages");
+ if(!nav||!pages)return;
+ const buttons=[...nav.querySelectorAll("button")];
+ const ids=buttons.map(b=>b.dataset.page||b.textContent.trim().toLowerCase());
+ let x=0,y=0;
+ pages.addEventListener("touchstart",e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY},{passive:true});
+ pages.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<85||Math.abs(dx)<Math.abs(dy)*1.25)return;const i=buttons.findIndex(b=>b.getAttribute("aria-current")==="page");const n=Math.max(0,Math.min(buttons.length-1,i+(dx<0?1:-1)));buttons[n]?.click()},{passive:true});
+ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select,button"))return;if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const i=buttons.findIndex(b=>b.getAttribute("aria-current")==="page"),n=Math.max(0,Math.min(buttons.length-1,i+(e.key==="ArrowRight"?1:-1)));buttons[n]?.click()});
  const label=document.querySelector(".weather-card .eyebrow");if(label)label.textContent="KAWASAKI · WEATHER";
  const link=document.querySelector(".weather-card a");if(link){link.href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=140000";link.textContent="川崎市 · 神奈川県東部"}
 })();
