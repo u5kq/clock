@@ -3414,6 +3414,7 @@ html body main.screen .dashboard > section.card.clock-card .timeline-labels{
 /* DAYLINE NEWS REFRESH CONTROL */
 .news-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.news-refresh{border:1px solid #41536a;background:#17263a;color:#eaf1f8;border-radius:6px;padding:7px 11px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;min-height:36px;touch-action:manipulation}.news-refresh:hover{background:#233951}.news-refresh:disabled{opacity:.65;cursor:wait}@media(max-width:520px){.news-tools{gap:6px}.news-refresh{min-height:40px;padding:8px 10px}}
 </style>
+  <link rel="stylesheet" href="./dayline-workspace.css?v=2">
 </head>
 <body>
 <main class="screen">
@@ -3806,7 +3807,7 @@ document.getElementById("schedule-load").addEventListener("click",async()=>{cons
 const weatherCodes={0:["☀️","快晴"],1:["🌤️","おおむね晴れ"],2:["⛅","一部くもり"],3:["☁️","くもり"],45:["🌫️","霧"],48:["🌫️","着氷性の霧"],51:["🌦️","弱い霧雨"],53:["🌦️","霧雨"],55:["🌧️","強い霧雨"],61:["🌧️","弱い雨"],63:["🌧️","雨"],65:["🌧️","強い雨"],71:["🌨️","弱い雪"],73:["🌨️","雪"],75:["❄️","強い雪"],80:["🌦️","にわか雨"],81:["🌧️","雨の可能性"],82:["⛈️","強いにわか雨"],95:["⛈️","雷雨"],96:["⛈️","ひょうを伴う雷雨"],99:["⛈️","強い雷雨"]};
 async function loadWeather(){
  try{
-  const url="https://api.open-meteo.com/v1/forecast?latitude=35.586&longitude=139.578&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=precipitation_probability_max,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Asia%2FTokyo";
+  const url="https://api.open-meteo.com/v1/forecast?latitude=35.5308&longitude=139.7036&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=precipitation_probability_max,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Asia%2FTokyo";
   const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error("weather HTTP");
   const data=await response.json();const now=data.current,daily=data.daily;
   const condition=weatherCodes[now.weather_code]||["🌡️","天気情報"];
@@ -3831,4 +3832,5 @@ loadWeather();setInterval(loadWeather,15*60*1000);
 const notes=["小さな一歩を積み重ねる一日に。","新しいことをひとつ知るだけでも前進。","焦らず、自分のペースで進めよう。","今日の発見が明日の力になる。","余白をつくることも、大切な準備。"];
 const day=Math.floor(Date.now()/86400000);document.getElementById("daily-note").textContent=notes[((day%notes.length)+notes.length)%notes.length];
 </script>
-<script src="./dayline-v2.js?v=1" defer></script></body></html>
+<script src="./dayline-v2.js?v=2" defer></script>
+<script src="./dayline-workspace.js?v=2" defer></script></body></html>
