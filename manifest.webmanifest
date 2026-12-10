@@ -1,0 +1,19 @@
+{
+  "name": "DAYLINE — Your day, in focus",
+  "short_name": "DAYLINE",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101110",
+  "theme_color": "#111211",
+  "description": "一日の時間と集中を整える、静かなデスク。",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
