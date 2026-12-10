@@ -34,3 +34,37 @@ html,body{background:radial-gradient(ellipse at 50% -15%,#303538 0%,#171a1c 45%,
 #dayline-original-dashboard{display:none!important}@keyframes dl-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.dayline-grid{grid-template-columns:1fr}.dayline-page-head{align-items:start;flex-direction:column}.dayline-page-description{text-align:left}.timeline-rail{margin-top:32px}.timeline-summary{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.dayline-page{animation:none!important}#dayline-nav button{transition:none!important}}
+
+
+/* Final responsive and accessibility pass */
+html{scroll-behavior:smooth}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#dayline-nav{position:sticky;top:0;z-index:50;background:rgba(17,19,21,.94);backdrop-filter:blur(16px);padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--dl-line)}
+#dayline-nav button{min-height:40px;touch-action:manipulation}
+#dayline-nav button:focus-visible,.settings-actions button:focus-visible,.disaster-actions button:focus-visible{outline:2px solid #e4e7e2;outline-offset:3px}
+.dayline-page{min-width:0}
+.dayline-page[aria-hidden="true"]{display:none!important}
+.dayline-page[aria-hidden="false"]{display:block}
+.timeline-rail{overflow:visible}
+.timeline-rail-dot{z-index:1}
+@media(max-width:700px){
+ #dayline-nav{gap:5px;margin:0 -10px;padding:9px 10px 10px}
+ #dayline-nav button{min-height:44px;padding:10px 13px}
+ #dayline-pages{overflow:visible}
+ .dayline-page-head{padding-top:17px}
+ .dayline-grid{gap:10px}
+ .timeline-large,.settings-panel{border-radius:12px}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .dayline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dayline-page-head{padding-top:18px}
+}
+@media(max-width:900px) and (orientation:landscape){
+ body .screen{padding-top:10px}
+ #dayline-nav{position:relative}
+ .dayline-page-head{padding-top:12px;padding-bottom:8px}
+ .dayline-page-title{font-size:22px}
+ .timeline-rail{margin-top:24px}
+ .timeline-summary{margin-top:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
