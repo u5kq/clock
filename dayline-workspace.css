@@ -19,7 +19,7 @@ html,body{background:radial-gradient(ellipse at 50% -15%,#303538 0%,#171a1c 45%,
 .disaster-settings{background:#25292b!important;border-color:#ffffff1c!important;color:#e9ece9!important}
 #dayline-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 3px;scrollbar-width:none}#dayline-nav::-webkit-scrollbar{display:none}
 #dayline-nav button{flex:0 0 auto;border:1px solid #ffffff20;border-radius:999px;padding:9px 15px;background:#222729;color:#c9cecb;font-size:10px;letter-spacing:.13em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-#dayline-nav button[aria-current=true]{background:#e4e7e2;color:#1b2021;border-color:#e4e7e2}
+#dayline-nav button[aria-current=page]{background:#e4e7e2;color:#1b2021;border-color:#e4e7e2}
 #dayline-pages{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#69716f transparent}.dayline-page{display:none;animation:dl-enter .32s ease both}.dayline-page.is-active{display:block}
 .dayline-page-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:20px 2px 12px}.dayline-page-kicker{font-size:9px;letter-spacing:.2em;color:#9ca6a1}
 .dayline-page-title{font-size:clamp(21px,2.3vw,34px);font-weight:450;letter-spacing:.04em;margin:5px 0 0}.dayline-page-description{font-size:10px;color:#a6afaa;text-align:right}
