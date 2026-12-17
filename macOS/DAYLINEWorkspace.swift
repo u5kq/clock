@@ -195,7 +195,7 @@ final class DAYLINEStore: ObservableObject {
                 DAYLINEPortableTask(
                     id: task.id.uuidString,
                     title: task.title,
-                    day: dayFormatter.string(from: task.createdAt),
+                    day: dayFormatter.string(from: Date()),
                     done: task.isDone,
                     detail: task.detail.isEmpty ? nil : task.detail
                 )
