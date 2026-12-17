@@ -17,7 +17,7 @@ This directory contains a native SwiftUI macOS app and a separate native Screen 
 
 Tasks, agenda entries and focus records are stored as JSON under the user's macOS Application Support directory in the DAYLINE folder. No account, cloud sync, analytics, microphone, camera or location permission is required. Import explicitly replaces the current workspace only after a confirmation dialog. Export a backup before importing if the current data matters.
 
-The current timer and stopwatch are session tools; their live in-progress state is not persisted across app termination. Focus records are saved when the user ends a session. This first native build does not yet sync with the Web app.
+The current timer and stopwatch are session tools; their live in-progress state is not persisted across app termination. Focus records are saved when the user ends a session. JSON import/export uses the Web app's tasks/events/sessions structure so the two editions can exchange those core records by a deliberate file transfer. Web voice memos, notes, alarms and theme settings are not imported into the Mac workspace.
 
 ## Build the app
 
