@@ -1,6 +1,11 @@
 name: Build DAYLINE Screen Saver
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "macOS/ScreenSaver/**"
+      - ".github/workflows/build-dayline-saver.yml"
   push:
     branches: [dayline-native-saver, main]
     paths:
