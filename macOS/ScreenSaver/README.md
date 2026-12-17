@@ -1,6 +1,6 @@
 # DAYLINE Screen Saver for macOS
 
-This target builds a real macOS Screen Saver bundle (.saver) using Apple's ScreenSaver framework. It is separate from the browser clock and the SwiftUI window app.
+This target builds a native macOS Screen Saver bundle (.saver) using Apple's ScreenSaver framework. It is separate from the browser clock and SwiftUI window app. Preferences use ScreenSaverDefaults, the framework-specific preference store.
 
 ## Build
 
