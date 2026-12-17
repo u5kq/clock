@@ -21,6 +21,10 @@ private enum DAYLINEPage: String, CaseIterable, Identifiable {
     case timer = "タイマー"
     case stopwatch = "ストップウォッチ"
     case world = "世界時計"
+    case tasks = "タスク"
+    case schedule = "予定"
+    case focus = "集中"
+    case data = "データ管理"
 
     var id: String { rawValue }
     var symbol: String {
@@ -29,12 +33,17 @@ private enum DAYLINEPage: String, CaseIterable, Identifiable {
         case .timer: "timer"
         case .stopwatch: "stopwatch"
         case .world: "globe"
+        case .tasks: "checklist"
+        case .schedule: "calendar"
+        case .focus: "scope"
+        case .data: "externaldrive"
         }
     }
 }
 
 struct DAYLINEDashboard: View {
     @State private var selection: DAYLINEPage? = .clock
+    @StateObject private var store = DAYLINEStore()
 
     var body: some View {
         NavigationSplitView {
@@ -52,11 +61,16 @@ struct DAYLINEDashboard: View {
                 case .timer: TimerView()
                 case .stopwatch: StopwatchView()
                 case .world: WorldClockView()
+                case .tasks: WorkspaceTasksView()
+                case .schedule: WorkspaceAgendaView()
+                case .focus: WorkspaceFocusView()
+                case .data: WorkspaceDataView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(hex: "090B0A"))
         }
+        .environmentObject(store)
         .toolbar {
             ToolbarItem(placement: .automatic) {
                 Text("DAYLINE")
