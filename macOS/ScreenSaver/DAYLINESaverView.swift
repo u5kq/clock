@@ -3,10 +3,11 @@ import ScreenSaver
 
 @objc(DAYLINESaverView)
 final class DAYLINESaverView: ScreenSaverView {
-    private let defaults = UserDefaults.standard
+    private let defaults = ScreenSaverDefaults(forModuleWithName: "jp.forio.dayline.saver")
 
     override init?(frame: NSRect, isPreview: Bool) {
         super.init(frame: frame, isPreview: isPreview)
+        defaults?.register(defaults: ["dayline.saver.24hour": true, "dayline.saver.showDate": true])
         animationTimeInterval = 1.0
         autoresizingMask = [.width, .height]
         wantsLayer = true
@@ -15,6 +16,7 @@ final class DAYLINESaverView: ScreenSaverView {
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+        defaults?.register(defaults: ["dayline.saver.24hour": true, "dayline.saver.showDate": true])
         animationTimeInterval = 1.0
         wantsLayer = true
     }
@@ -29,7 +31,7 @@ final class DAYLINESaverView: ScreenSaverView {
         let now = Date()
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = defaults.bool(forKey: "dayline.saver.24hour") ? "HH:mm" : "h:mm a"
+        formatter.dateFormat = (defaults?.bool(forKey: "dayline.saver.24hour") ?? true) ? "HH:mm" : "h:mm a"
         let time = formatter.string(from: now)
 
         let size = min(min(bounds.width * 0.19, bounds.height * 0.34), 180)
@@ -40,7 +42,7 @@ final class DAYLINESaverView: ScreenSaverView {
         let timePoint = NSPoint(x: bounds.midX - timeSize.width / 2, y: bounds.midY - timeSize.height / 2 + 12)
         (time as NSString).draw(at: timePoint, withAttributes: attributes)
 
-        if defaults.object(forKey: "dayline.saver.showDate") == nil || defaults.bool(forKey: "dayline.saver.showDate") {
+        if (defaults?.bool(forKey: "dayline.saver.showDate") ?? true) {
             let dateFormatter = DateFormatter()
             dateFormatter.locale = Locale(identifier: "en_US")
             dateFormatter.dateFormat = "EEEE, MMMM d"
