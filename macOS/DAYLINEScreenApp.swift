@@ -303,7 +303,9 @@ struct WorldClockView: View {
                     .font(.system(size: 12, weight: .semibold, design: .rounded))
                     .tracking(4)
                     .foregroundStyle(.secondary)
-                ForEach(cities, id: \.1) { city, identifier in
+                ForEach(cities.indices, id: \.self) { index in
+                    let city = cities[index].0
+                    let identifier = cities[index].1
                     let zone = TimeZone(identifier: identifier) ?? .current
                     HStack(alignment: .firstTextBaseline) {
                         VStack(alignment: .leading, spacing: 4) {
