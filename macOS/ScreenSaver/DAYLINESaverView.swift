@@ -32,7 +32,7 @@ final class DAYLINESaverView: ScreenSaverView {
         formatter.dateFormat = defaults.bool(forKey: "dayline.saver.24hour") ? "HH:mm" : "h:mm a"
         let time = formatter.string(from: now)
 
-        let size = min(bounds.width * 0.19, bounds.height * 0.34, 180)
+        let size = min(min(bounds.width * 0.19, bounds.height * 0.34), 180)
         let font = NSFont.monospacedDigitSystemFont(ofSize: max(48, size), weight: .ultraLight)
         let color = NSColor(calibratedRed: 0.93, green: 0.95, blue: 0.92, alpha: 1)
         let attributes: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color, .kern: -2.0]
