@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0a"><meta name="description" content="DAYLINE Screen — 時間を、美しく表示する。">
+<title>DAYLINE Screen</title>
+<style>
+:root{color-scheme:dark;--bg:#090b0a;--fg:#eef1eb;--muted:#a3aca2;--accent:#b9d0bf;--size:clamp(64px,13vw,184px);--spacing:-.075em;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--bg);color:var(--fg);transition:background .45s,color .3s}
+button,input,select{font:inherit}button{cursor:pointer}
+.stage{position:relative;width:100%;height:100%;display:grid;place-items:center;background:var(--wall,radial-gradient(ellipse at 50% 40%,#1a211c 0%,#090b0a 68%));overflow:hidden}
+.clock-wrap{position:relative;z-index:1;text-align:center;padding:24px;transform:translate3d(var(--drift-x,0),var(--drift-y,0),0);transition:transform 1.4s ease}
+.time{font-size:var(--size);font-weight:250;letter-spacing:var(--spacing);font-variant-numeric:tabular-nums;line-height:.98;white-space:nowrap}
+.date{margin-top:22px;color:var(--muted);font-size:clamp(11px,1.25vw,16px);letter-spacing:.2em;text-transform:uppercase}
+.tagline{margin-top:clamp(38px,7vh,76px);font-size:10px;letter-spacing:.24em;color:var(--muted);opacity:.65}
+.toolbar{position:absolute;z-index:4;top:22px;right:22px;display:flex;gap:8px;opacity:.8;transition:opacity .2s}
+.toolbar:hover{opacity:1}.tool{border:1px solid #ffffff26;background:#10141199;color:inherit;border-radius:999px;padding:10px 14px;font-size:12px;backdrop-filter:blur(14px)}
+.panel{position:absolute;z-index:5;top:0;right:0;width:min(390px,100%);height:100%;overflow:auto;padding:26px;background:#101411f2;border-left:1px solid #ffffff18;backdrop-filter:blur(22px);transform:translateX(102%);transition:transform .32s ease;color:#edf1ea}
+.panel.open{transform:translateX(0)}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.panel h1{font-size:15px;letter-spacing:.16em;margin:0}.close{border:0;background:transparent;color:inherit;font-size:24px}
+.group{padding:17px 0;border-top:1px solid #ffffff17}.group h2{font-size:10px;letter-spacing:.16em;color:#a9b4a8;font-weight:600;margin:0 0 13px}
+.field{display:grid;gap:8px;margin:12px 0}.field label{font-size:12px;color:#c2c9c0;display:flex;justify-content:space-between}.field input[type=range]{width:100%;accent-color:#b9d0bf}.field select{width:100%;padding:10px;border-radius:9px;border:1px solid #ffffff25;background:#1b211c;color:#fff}.colors{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.swatch{height:34px;border:2px solid #ffffff32;border-radius:9px}.swatch[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}.checks{display:grid;gap:12px}.checks label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d4dbd1}.checks input{accent-color:#b9d0bf;width:17px;height:17px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{padding:12px 6px;border-radius:10px;border:1px solid #ffffff25;background:#ffffff0b;color:#edf1ea;font-size:11px}.preset:hover{background:#ffffff18}
+.actions{display:flex;gap:8px;margin-top:22px}.actions button{flex:1;padding:11px;border-radius:9px;border:1px solid #ffffff25;background:#ffffff0b;color:#fff;font-size:12px}
+body.light{--bg:#f4f2ec;--fg:#292d29;--muted:#737a71}body.light .stage{background:var(--wall,linear-gradient(135deg,#f8f6f0,#e8e9e1))}body.light .toolbar .tool{background:#ffffffa8;color:#252a25;border-color:#00000018}body.light .panel{background:#f5f4eff2;color:#252a25;border-color:#00000018}body.light .group{border-color:#00000018}body.light .group h2,body.light .field label,body.light .checks label{color:#60695f}body.light .field select{background:#fff;color:#252a25;border-color:#00000020}body.light .preset,body.light .actions button{color:#252a25;border-color:#00000020;background:#ffffff90}
+body.aurora .stage{background:radial-gradient(ellipse at 22% 25%,#28483e 0%,transparent 38%),radial-gradient(ellipse at 80% 72%,#303354 0%,transparent 42%),#090b10}
+body.paper .stage{background:linear-gradient(140deg,#f8f6f0,#e8e9e1)}
+body.paper{--bg:#f4f2ec;--fg:#292d29;--muted:#737a71}
+body.minimal .tagline{display:none}
+@media(max-width:600px){.toolbar{top:12px;right:12px}.time{font-size:clamp(54px,17vw,100px)}.date{font-size:10px;letter-spacing:.12em}.panel{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.clock-wrap{transform:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+ <div class="toolbar" id="toolbar"><button class="tool" id="settingsBtn">調整</button><button class="tool" id="fullBtn">全画面</button></div>
+ <div class="clock-wrap" id="clockWrap"><div class="time" id="time">--:--</div><div class="date" id="date"></div><div class="tagline">A QUIETER WAY TO SEE TIME.</div></div>
+ <aside class="panel" id="panel" aria-label="表示設定" aria-hidden="true">
+  <div class="panel-head"><h1>DAYLINE / APPEARANCE</h1><button class="close" id="closeBtn" aria-label="閉じる">×</button></div>
+  <section class="group"><h2>PRESETS</h2><div class="presets"><button class="preset" data-preset="midnight">Midnight</button><button class="preset" data-preset="paper">Paper</button><button class="preset" data-preset="aurora">Aurora</button></div></section>
+  <section class="group"><h2>TIME DISPLAY</h2>
+   <div class="checks"><label>24時間表示<input id="24h" type="checkbox" checked></label><label>秒を表示<input id="seconds" type="checkbox"></label><label>日付を表示<input id="showDate" type="checkbox" checked></label><label>タグラインを表示<input id="showTag" type="checkbox" checked></label></div>
+   <div class="field"><label for="fontSize">文字サイズ <span id="fontValue">140px</span></label><input id="fontSize" type="range" min="48" max="240" value="140"></div>
+   <div class="field"><label for="spacing">文字間隔</label><input id="spacing" type="range" min="-12" max="8" value="-7"></div>
+   <div class="field"><label for="font">書体</label><select id="font"><option value="system">System</option><option value="rounded">Rounded</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></div>
+   <div class="field"><label for="align">配置</label><select id="align"><option value="center">中央</option><option value="left">左寄せ</option><option value="right">右寄せ</option></select></div>
+  </section>
+  <section class="group"><h2>COLOR</h2><div class="field"><label>文字色</label><input id="fg" type="color" value="#eef1eb"></div><div class="field"><label>背景色</label><input id="bg" type="color" value="#090b0a"></div><div class="colors" id="swatches"><button class="swatch" data-fg="#eef1eb" data-bg="#090b0a" style="background:linear-gradient(135deg,#eef1eb 50%,#090b0a 50%)" aria-label="Midnight" aria-pressed="true"></button><button class="swatch" data-fg="#292d29" data-bg="#f4f2ec" style="background:linear-gradient(135deg,#292d29 50%,#f4f2ec 50%)" aria-label="Paper"></button><button class="swatch" data-fg="#e6f1e9" data-bg="#101a18" style="background:linear-gradient(135deg,#e6f1e9 50%,#101a18 50%)" aria-label="Forest"></button><button class="swatch" data-fg="#e9e7ff" data-bg="#171629" style="background:linear-gradient(135deg,#e9e7ff 50%,#171629 50%)" aria-label="Indigo"></button><button class="swatch" data-fg="#f5e8dc" data-bg="#281b19" style="background:linear-gradient(135deg,#f5e8dc 50%,#281b19 50%)" aria-label="Cocoa"></button></div></section>
+  <section class="group"><h2>MOTION</h2><div class="checks"><label>ゆるやかな位置移動<input id="drift" type="checkbox"></label></div></section>
+  <div class="actions"><button id="resetBtn">初期設定に戻す</button><button id="hideBtn">設定を閉じる</button></div>
+  <p style="font-size:10px;color:#929d91;line-height:1.7;margin-top:20px">設定はこのブラウザ内に保存されます。全画面表示はEscキーでも終了できます。</p>
+ </aside>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),defaults={h24:true,seconds:false,showDate:true,showTag:true,size:140,spacing:-7,font:'system',align:'center',fg:'#eef1eb',bg:'#090b0a',preset:'midnight',drift:false};
+let state={...defaults};try{state={...state,...JSON.parse(localStorage.getItem('dayline-screen-settings')||'{}')}}catch{}
+const fonts={system:'-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif',rounded:'ui-rounded,"SF Pro Rounded",system-ui,sans-serif',serif:'Iowan Old Style,Georgia,serif',mono:'ui-monospace,SFMono-Regular,monospace'};
+function save(){try{localStorage.setItem('dayline-screen-settings',JSON.stringify(state))}catch{}}
+function apply(){document.body.classList.remove('light','aurora','paper','minimal');if(state.preset==='paper')document.body.classList.add('paper');if(state.preset==='aurora')document.body.classList.add('aurora');document.documentElement.style.setProperty('--fg',state.fg);document.documentElement.style.setProperty('--bg',state.bg);document.documentElement.style.setProperty('--size',state.size+'px');document.documentElement.style.setProperty('--spacing',(state.spacing/100)+'em');document.documentElement.style.fontFamily=fonts[state.font]||fonts.system;$('clockWrap').style.textAlign=state.align;$('clockWrap').style.width=state.align==='center'?'auto':'min(88vw,1100px)';$('clockWrap').style.margin=state.align==='left'?'0 auto 0 7vw':state.align==='right'?'0 7vw 0 auto':'auto';$('date').style.display=state.showDate?'block':'none';document.querySelector('.tagline').style.display=state.showTag?'block':'none';$('fontValue').textContent=state.size+'px';$('24h').checked=state.h24;$('seconds').checked=state.seconds;$('showDate').checked=state.showDate;$('showTag').checked=state.showTag;$('fontSize').value=state.size;$('spacing').value=state.spacing;$('font').value=state.font;$('align').value=state.align;$('fg').value=state.fg;$('bg').value=state.bg;$('drift').checked=state.drift;document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fg===state.fg&&b.dataset.bg===state.bg)));save()}
+const dateFmt=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+function tick(){const d=new Date();let h=d.getHours();if(!state.h24)h=h%12||12;const hh=String(h).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0'),ss=String(d.getSeconds()).padStart(2,'0');$('time').textContent=hh+':'+mm+(state.seconds?':'+ss:'');$('date').textContent=dateFmt.format(d).toUpperCase()}
+function openPanel(v){$('panel').classList.toggle('open',v);$('panel').setAttribute('aria-hidden',String(!v))}
+$('settingsBtn').onclick=()=>openPanel(true);$('closeBtn').onclick=$('hideBtn').onclick=()=>openPanel(false);
+$('fullBtn').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openPanel(false);if(e.key.toLowerCase()==='s'&&!e.metaKey&&!e.ctrlKey)openPanel(!$('panel').classList.contains('open'))});
+[['24h','h24'],['seconds','seconds'],['showDate','showDate'],['showTag','showTag'],['drift','drift']].forEach(([id,key])=>$(id).onchange=e=>{state[key]=e.target.checked;apply()});
+$('fontSize').oninput=e=>{state.size=+e.target.value;apply()};$('spacing').oninput=e=>{state.spacing=+e.target.value;apply()};$('font').onchange=e=>{state.font=e.target.value;apply()};$('align').onchange=e=>{state.align=e.target.value;apply()};
+$('fg').oninput=e=>{state.fg=e.target.value;state.preset='custom';apply()};$('bg').oninput=e=>{state.bg=e.target.value;state.preset='custom';apply()};
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{state.fg=b.dataset.fg;state.bg=b.dataset.bg;state.preset='custom';apply()});
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;state.preset=p;if(p==='midnight'){state.fg='#eef1eb';state.bg='#090b0a'}if(p==='paper'){state.fg='#292d29';state.bg='#f4f2ec'}if(p==='aurora'){state.fg='#e6f1e9';state.bg='#101a18'}apply()});
+$('resetBtn').onclick=()=>{state={...defaults};apply()};
+// Gentle low-frequency drift only when explicitly enabled; no animation under reduced-motion.
+let driftTimer=null;function setDrift(){clearInterval(driftTimer);if(!state.drift||matchMedia('(prefers-reduced-motion: reduce)').matches){$('clockWrap').style.setProperty('--drift-x','0px');$('clockWrap').style.setProperty('--drift-y','0px');return}let n=0;driftTimer=setInterval(()=>{n++;$('clockWrap').style.setProperty('--drift-x',(Math.sin(n/7)*7).toFixed(1)+'px');$('clockWrap').style.setProperty('--drift-y',(Math.cos(n/9)*5).toFixed(1)+'px')},45000)}
+const originalApply=apply;apply=function(){originalApply();setDrift()};apply();tick();setInterval(tick,250);
+})();
+</script>
+</body></html>
