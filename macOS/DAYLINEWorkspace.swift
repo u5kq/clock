@@ -186,7 +186,7 @@ struct WorkspaceTasksView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if visibleTasks.isEmpty {
-                ContentUnavailableView("タスクはありません", systemImage: "checkmark.circle", description: Text("上の入力欄からタスクを追加できます。"))
+                VStack(spacing: 8) { Image(systemName: "checkmark.circle").font(.largeTitle).foregroundStyle(.secondary); Text("タスクはありません").font(.headline); Text("上の入力欄からタスクを追加できます。").font(.caption).foregroundStyle(.secondary) }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
                     ForEach(visibleTasks) { task in
@@ -254,7 +254,7 @@ struct WorkspaceAgendaView: View {
                 .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             if upcoming.isEmpty {
-                ContentUnavailableView("予定はまだありません", systemImage: "calendar", description: Text("予定を追加すると、ここに時系列で表示されます。"))
+                VStack(spacing: 8) { Image(systemName: "calendar").font(.largeTitle).foregroundStyle(.secondary); Text("予定はまだありません").font(.headline); Text("予定を追加すると、ここに時系列で表示されます。").font(.caption).foregroundStyle(.secondary) }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
                     ForEach(upcoming) { item in
@@ -298,6 +298,7 @@ struct WorkspaceFocusView: View {
     @State private var remaining: TimeInterval = 1500
     @State private var endDate: Date?
     @State private var sessionStartedAt: Date?
+    @State private var elapsedBeforePause: TimeInterval = 0
     @State private var isRunning = false
 
     var body: some View {
@@ -323,10 +324,11 @@ struct WorkspaceFocusView: View {
                     Button(isRunning ? "一時停止" : "集中開始") {
                         if isRunning {
                             remaining = max(0, (endDate ?? .now).timeIntervalSinceNow)
+                            elapsedBeforePause += max(0, TimeInterval(selectedMinutes * 60) - remaining - elapsedBeforePause)
                             endDate = nil
                             isRunning = false
                         } else if remaining > 0 {
-                            sessionStartedAt = Date()
+                            if sessionStartedAt == nil { sessionStartedAt = Date() }
                             endDate = Date().addingTimeInterval(remaining)
                             isRunning = true
                         }
@@ -375,11 +377,13 @@ struct WorkspaceFocusView: View {
 
     private func finishSession(remaining value: TimeInterval) {
         guard let start = sessionStartedAt else { return }
-        let duration = max(0, Date().timeIntervalSince(start) - max(0, value))
+        let activeSegment = isRunning ? max(0, TimeInterval(selectedMinutes * 60) - elapsedBeforePause - max(0, value)) : 0
+        let duration = elapsedBeforePause + activeSegment
         store.addFocusRecord(startedAt: start, duration: duration)
         isRunning = false
         endDate = nil
         sessionStartedAt = nil
+        elapsedBeforePause = 0
         remaining = TimeInterval(selectedMinutes * 60)
     }
 
@@ -434,6 +438,14 @@ struct WorkspaceDataView: View {
             Spacer()
         }
         .padding(28)
+    }
+}
+
+@ViewBuilder
+private func metric(_ title: String, value: String) -> some View {
+    VStack(spacing: 4) {
+        Text(value).font(.title3.weight(.semibold)).monospacedDigit()
+        Text(title).font(.caption).foregroundStyle(.secondary)
     }
 }
 
