@@ -1,6 +1,23 @@
 # DAYLINE for macOS
 
-This directory contains the native SwiftUI macOS app and the separate native Screen Saver target.
+This directory contains a native SwiftUI macOS app and a separate native Screen Saver module.
+
+## Native app features
+
+- Clock: 12/24-hour mode, seconds, date, alignment, font size and color settings.
+- Timer: configurable countdown, pause, resume and reset.
+- Stopwatch: centisecond display and lap list.
+- World clock: Tokyo, London, New York, Los Angeles, Singapore and Sydney.
+- Tasks: add, complete, filter and delete local tasks.
+- Schedule: add and remove dated agenda entries.
+- Focus: 15/25/45/60/90-minute sessions with recorded focus totals.
+- Data management: JSON backup export and import with a replacement confirmation.
+
+## Local data and privacy
+
+Tasks, agenda entries and focus records are stored as JSON under the user's macOS Application Support directory in the DAYLINE folder. No account, cloud sync, analytics, microphone, camera or location permission is required. Import explicitly replaces the current workspace only after a confirmation dialog. Export a backup before importing if the current data matters.
+
+The current timer and stopwatch are session tools; their live in-progress state is not persisted across app termination. Focus records are saved when the user ends a session. This first native build does not yet sync with the Web app.
 
 ## Build the app
 
@@ -10,17 +27,9 @@ Requires Xcode on macOS 13 or later.
 xcodebuild -project DAYLINE.xcodeproj -scheme DAYLINE -configuration Release CODE_SIGNING_ALLOWED=NO build
 ```
 
-The app currently includes:
-- A live clock with 12/24-hour, seconds, date, alignment, font-size and color settings.
-- A countdown timer with start, pause and reset.
-- A stopwatch with lap recording.
-- A world clock for Tokyo, London, New York, Los Angeles, Singapore and Sydney.
-
-The app stores appearance settings locally using AppStorage. Timer and stopwatch sessions are currently in-memory and reset when the app process exits. No account, cloud sync, analytics, microphone, camera or location access is required.
-
 ## Build the Screen Saver
 
-See [ScreenSaver/README.md](ScreenSaver/README.md). The Screen Saver is a separate .saver bundle and does not read the app's tasks or personal workspace data.
+See [ScreenSaver/README.md](ScreenSaver/README.md). The Screen Saver is a separate `.saver` bundle. It displays only local time/date and does not read the app's tasks or personal workspace data.
 
 ## Development artifacts
 
