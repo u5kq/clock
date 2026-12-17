@@ -146,20 +146,29 @@ final class DAYLINEStore: ObservableObject {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             let data = try Data(contentsOf: url)
-            let backup = try JSONDecoder().decode(DAYLINEBackup.self, from: data)
-            guard backup.schemaVersion == 1 else {
-                showFileError("対応していないバックアップ形式です", error: nil)
-                return
+            let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
+            let imported: ([DAYLINETask], [DAYLINEAgendaItem], [DAYLINEFocusRecord])
+            if let shared = try? decoder.decode(DAYLINEInterchange.self, from: data),
+               shared.schemaVersion == nil || shared.schemaVersion == 1 {
+                imported = importSharedData(shared)
+            } else {
+                let backup = try decoder.decode(DAYLINEBackup.self, from: data)
+                guard backup.schemaVersion == 1 else {
+                    showFileError("対応していないバックアップ形式です", error: nil)
+                    return
+                }
+                imported = (backup.tasks, backup.agenda, backup.focusRecords)
             }
             let alert = NSAlert()
             alert.messageText = "現在のデータを置き換えますか？"
-            alert.informativeText = "インポートすると、現在のタスク・予定・集中記録がバックアップ内の内容に置き換わります。先に現在のデータをエクスポートしてください。"
+            alert.informativeText = "インポートすると、現在のタスク・予定・集中記録がバックアップ内の内容に置き換わります。先に現在のデータをエクスポートしてください。Web版のDAYLINEバックアップも読み込めます。"
             alert.addButton(withTitle: "置き換える")
             alert.addButton(withTitle: "キャンセル")
             guard alert.runModal() == .alertFirstButtonReturn else { return }
-            tasks = backup.tasks
-            agenda = backup.agenda
-            focusRecords = backup.focusRecords
+            tasks = imported.0
+            agenda = imported.1
+            focusRecords = imported.2
         } catch {
             showFileError("バックアップを読み込めませんでした", error: error)
         }
