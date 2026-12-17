@@ -56,8 +56,6 @@ private struct DAYLINEInterchange: Codable {
     var tasks: [DAYLINEPortableTask]
     var events: [DAYLINEPortableEvent]
     var sessions: [DAYLINEPortableSession]
-    var notes: [String]?
-    var alarms: [String]?
     var theme: String?
     var privacy: Bool?
 }
@@ -220,8 +218,6 @@ final class DAYLINEStore: ObservableObject {
                     minutes: max(1, Int((record.duration / 60).rounded()))
                 )
             },
-            notes: [],
-            alarms: [],
             theme: "folio",
             privacy: false
         )
