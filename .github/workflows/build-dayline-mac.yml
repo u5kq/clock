@@ -34,6 +34,17 @@ jobs:
           ditto "$RUNNER_TEMP/dayline-saver/Build/Products/Release/DAYLINESaver.saver" dist/DAYLINESaver.saver
           cd dist
           ditto -c -k --sequesterRsrc --keepParent DAYLINESaver.saver DAYLINE-Screen-Saver-macOS-unsigned.zip
+      - name: Assemble unsigned installer package
+        run: |
+          mkdir -p "$RUNNER_TEMP/dayline-package/Applications"
+          mkdir -p "$RUNNER_TEMP/dayline-package/Library/Screen Savers"
+          ditto "$RUNNER_TEMP/dayline-app/Build/Products/Release/DAYLINE.app" "$RUNNER_TEMP/dayline-package/Applications/DAYLINE.app"
+          ditto "$RUNNER_TEMP/dayline-saver/Build/Products/Release/DAYLINESaver.saver" "$RUNNER_TEMP/dayline-package/Library/Screen Savers/DAYLINESaver.saver"
+          pkgbuild --root "$RUNNER_TEMP/dayline-package" --install-location "/" --identifier jp.forio.dayline.development --version 0.1.0 dist/DAYLINE-Installer-unsigned.pkg
+      - name: Generate checksums
+        run: |
+          cd dist
+          shasum -a 256 DAYLINE-macOS-app-unsigned.zip DAYLINE-Screen-Saver-macOS-unsigned.zip DAYLINE-Installer-unsigned.pkg > SHA256SUMS.txt
       - name: Upload unsigned development builds
         uses: actions/upload-artifact@v4
         with:
@@ -41,5 +52,7 @@ jobs:
           path: |
             dist/DAYLINE-macOS-app-unsigned.zip
             dist/DAYLINE-Screen-Saver-macOS-unsigned.zip
+            dist/DAYLINE-Installer-unsigned.pkg
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
