@@ -15,6 +15,7 @@ body.light{--bg:#e9eae5;--panel:#f6f7f2;--panel2:#eceee8;--line:#d3d7ce;--text:#
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;overflow:auto}.side-label,.side-foot{display:none}.nav{display:flex;gap:5px;min-width:max-content}.nav button{padding:9px 12px;font-size:11px}.nav button[aria-current=page]{box-shadow:inset 0 -2px var(--accent)}.hero-grid{grid-template-columns:1fr 1fr}.focus-body{grid-template-columns:1fr}.orb{width:min(100%,235px)}}
 @media(max-width:620px){.shell{padding:14px 13px 28px}.top{align-items:flex-start;padding-bottom:15px}.topright{gap:10px}.weather{display:none}.brand small{font-size:9px}.clock{font-size:27px}.layout{padding-top:14px}.hero-grid,.lower-grid,.settings-grid{grid-template-columns:1fr}.focus-card{min-height:0}.focus-body{grid-template-columns:minmax(0,1fr) minmax(125px,.9fr);gap:10px}.orb{width:100%}.digits{font-size:34px}.card{padding:16px}.pagehead{align-items:start}.pagehead h1{font-size:25px}.metrics{gap:8px}.metric strong{font-size:18px}.music-layout{grid-template-columns:1fr}.record{width:190px}.event-form{grid-template-columns:1fr 1fr}.event-form button{grid-column:1/-1}.foot{flex-direction:column}}
 @media(max-width:380px){.focus-body{grid-template-columns:1fr}.orb{width:min(100%,220px)}.nav button{padding:8px 10px}.nav .ico{display:none}}
+.world-time{font-variant-numeric:tabular-nums;font-size:13px}.alarm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.alarm-row strong{font-size:13px;font-weight:500}.alarm-row small{display:block;color:var(--muted);font-size:10px}.alarm-row button{flex-shrink:0}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* folio. visual language — soft paper, sage, blush and lavender */
@@ -65,6 +66,7 @@ body.folio .integration-note{background:#f5f2eb;border-color:#e6e0d5;color:#6e75
   <button data-page="focus"><span class="ico">◎</span> FOCUS</button>
   <button data-page="progress"><span class="ico">⌁</span> PROGRESS</button>
   <button data-page="music"><span class="ico">◉</span> MUSIC</button>
+  <button data-page="tools"><span class="ico">◷</span> TIME TOOLS</button>
   <button data-page="settings"><span class="ico">⚙</span> SETTINGS</button>
  </nav>
  <div class="side-foot">A quieter way<br>to organize your day.<br><br>DAYLINE / 01</div>
@@ -132,6 +134,48 @@ body.folio .integration-note{background:#f5f2eb;border-color:#e6e0d5;color:#6e75
   <div id="spotifyEmbedWrap" class="music-embed hidden" style="margin-top:18px"><iframe id="spotifyEmbed" title="Spotifyプレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  </article>
  <article class="card"><div class="music-layout"><div class="record" id="record"><div class="record-label">DAYLINE<br>SELECT</div></div><div class="music-controls"><h2>デスクに音楽を。</h2><p class="notice">YouTube または YouTube Music の共有リンクを入力してください。埋め込みが許可されているコンテンツを再生できます。</p><form id="musicForm"><div class="field"><label for="musicUrl">SHARE LINK</label><input id="musicUrl" type="url" placeholder="https://music.youtube.com/watch?v=…" required></div><div class="row" style="margin-top:10px"><button class="btn primary">選曲する</button><button class="btn" type="button" id="musicStop">停止</button></div></form><div class="tiny muted" id="musicStatus">曲は選択されていません。</div></div></div><div id="playerWrap" class="hidden" style="margin-top:20px"><iframe id="musicPlayer" class="player" title="YouTube 音楽プレーヤー" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>
+</section>
+<section class="page" id="page-tools">
+ <div class="pagehead"><div><div class="eyebrow">TIME UTILITIES</div><h1>Time tools</h1></div><span class="pill">LOCAL · BROWSER</span></div>
+ <div class="grid lower-grid">
+  <article class="card">
+   <div class="card-head"><h2>COUNTDOWN TIMER</h2><span class="tiny muted">カウントダウン</span></div>
+   <div class="field"><label for="toolTimerMinutes">時間（分）</label><input id="toolTimerMinutes" type="number" min="1" max="999" value="10"></div>
+   <div class="digits" id="toolTimerDisplay" style="margin:18px 0">10:00</div>
+   <div class="row"><button class="btn primary" id="toolTimerStart">スタート</button><button class="btn" id="toolTimerReset">リセット</button></div>
+   <p class="notice" id="toolTimerStatus">このページを開いている間に動作します。</p>
+  </article>
+  <article class="card">
+   <div class="card-head"><h2>STOPWATCH</h2><span class="tiny muted">ストップウォッチ</span></div>
+   <div class="digits" id="stopwatchDisplay" style="margin:18px 0">00:00.0</div>
+   <div class="row"><button class="btn primary" id="stopwatchToggle">スタート</button><button class="btn" id="stopwatchReset">リセット</button></div>
+   <p class="notice">ラップ計測は次のアップデートで追加予定。</p>
+  </article>
+ </div>
+ <article class="card" style="margin-top:14px">
+  <div class="card-head"><h2>WORLD CLOCK</h2><span class="tiny muted">世界時計</span></div>
+  <div class="grid settings-grid" id="worldClockList">
+   <div class="setting"><strong>Tokyo · 日本</strong><span class="pill" data-zone="Asia/Tokyo">--:--:--</span></div>
+   <div class="setting"><strong>London · イギリス</strong><span class="pill" data-zone="Europe/London">--:--:--</span></div>
+   <div class="setting"><strong>New York · アメリカ</strong><span class="pill" data-zone="America/New_York">--:--:--</span></div>
+   <div class="setting"><strong>Los Angeles · アメリカ</strong><span class="pill" data-zone="America/Los_Angeles">--:--:--</span></div>
+   <div class="setting"><strong>Singapore · シンガポール</strong><span class="pill" data-zone="Asia/Singapore">--:--:--</span></div>
+   <div class="setting"><strong>Sydney · オーストラリア</strong><span class="pill" data-zone="Australia/Sydney">--:--:--</span></div>
+  </div>
+ </article>
+ <article class="card" style="margin-top:14px">
+  <div class="card-head"><h2>DAILY ALARMS</h2><span class="pill">BROWSER NOTIFICATIONS</span></div>
+  <form class="event-form" id="alarmForm"><input id="alarmTime" type="time" required aria-label="アラーム時刻"><input id="alarmLabel" maxlength="50" placeholder="アラーム名（任意）" aria-label="アラーム名"><span class="notice">ページを開いている間のみ確認します。</span><button class="btn small primary">追加</button></form>
+  <div id="alarmList" class="timeline-list"></div>
+  <p class="notice">通知はブラウザの許可が必要です。Macのスリープ中・ブラウザ終了中の通知は保証されません。</p>
+ </article>
+ <article class="card" style="margin-top:14px">
+  <div class="card-head"><h2>DISASTER INFORMATION</h2><span class="pill">PLANNED / NOT CONNECTED</span></div>
+  <p style="font-size:14px;line-height:1.9">緊急地震速報・津波警報・Jアラートなどの情報表示は、信頼できる配信元との接続と検証を行ったうえで追加します。現在、このアプリは緊急情報を受信・通知していません。</p>
+  <div class="integration-note">DAYLINEの通知は、スマートフォンの緊急速報メール・自治体の防災無線・公式の防災情報を置き換えるものではありません。災害時は公的機関の発表と身近な公式受信手段を優先してください。</div>
+  <div class="row" style="margin-top:14px"><a class="btn small" href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁 防災情報 ↗</a><a class="btn small" href="https://www.fdma.go.jp/" target="_blank" rel="noopener">消防庁 ↗</a></div>
+  <p class="notice" style="margin-top:12px">開発予定：公式情報源の確認、配信条件・利用規約の確認、重複通知対策、地域設定、訓練モード、通信障害時の表示。</p>
+ </article>
 </section>
 <section class="page" id="page-settings">
  <div class="pagehead"><div><div class="eyebrow">PREFERENCES & DATA</div><h1>Settings</h1></div><span class="pill">DAYLINE / 01</span></div>
@@ -217,7 +261,26 @@ $("memoToggle").addEventListener("click",async()=>{const btn=$("memoToggle");if(
 function renderMeetingNotes(){const box=$("meetingNotes");box.replaceChildren();(state.notes||[]).slice().reverse().forEach(n=>{const row=document.createElement("div");row.className="event";const time=document.createElement("time");time.textContent=new Date(n.at).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric"});const body=document.createElement("div"),p=document.createElement("div");p.className="event-title";p.style.whiteSpace="pre-wrap";p.textContent=n.text;const del=document.createElement("button");del.className="iconbtn";del.textContent="削除";del.addEventListener("click",()=>{state.notes=state.notes.filter(x=>x.id!==n.id);save();renderMeetingNotes()});body.append(p,del);row.append(time,body);box.append(row)})}
 $("saveMeetingNote").addEventListener("click",()=>{const text=$("meetingNote").value.trim();if(!text)return;state.notes=state.notes||[];state.notes.push({id:crypto.randomUUID(),at:Date.now(),text});$("meetingNote").value="";save();renderMeetingNotes();toast("打ち合わせメモを保存しました")});
 
-updateClock();setInterval(updateClock,1000);updateWeather();setInterval(updateWeather,30*60*1000);applyTheme();document.body.classList.toggle("privacy",!!state.privacy);$("privacyToggle").textContent=state.privacy?"終了":"開始";renderAll();renderMemos();renderMeetingNotes();
+
+// DAYLINE Time Tools — local-only utilities.
+let toolTimerEnd=0,toolTimerHandle=null,toolTimerPaused=0,toolTimerRunning=false;
+let stopwatchStart=0,stopwatchElapsed=0,stopwatchHandle=null,stopwatchRunning=false;
+const fmtClock=n=>String(Math.floor(n)).padStart(2,"0");
+function renderToolTimer(){const left=Math.max(0,Math.ceil((toolTimerEnd-Date.now())/1000));$("toolTimerDisplay").textContent=fmtClock(left/60)+":"+fmtClock(left%60);if(left<=0&&toolTimerRunning){clearInterval(toolTimerHandle);toolTimerRunning=false;$("toolTimerStart").textContent="スタート";$("toolTimerStatus").textContent="タイマーが終了しました。";notifyDayline("DAYLINE タイマー","設定した時間が終了しました。");}}
+$("toolTimerStart").addEventListener("click",()=>{if(toolTimerRunning){toolTimerPaused=Math.max(0,Math.ceil((toolTimerEnd-Date.now())/1000));clearInterval(toolTimerHandle);toolTimerRunning=false;$("toolTimerStart").textContent="再開";$("toolTimerStatus").textContent="一時停止中";return}const seconds=toolTimerPaused||Math.max(1,Math.min(999,Number($("toolTimerMinutes").value)||10))*60;toolTimerEnd=Date.now()+seconds*1000;toolTimerPaused=0;toolTimerRunning=true;$("toolTimerStart").textContent="一時停止";$("toolTimerStatus").textContent="カウントダウン中";renderToolTimer();toolTimerHandle=setInterval(renderToolTimer,250)});
+$("toolTimerReset").addEventListener("click",()=>{clearInterval(toolTimerHandle);toolTimerRunning=false;toolTimerPaused=0;$("toolTimerStart").textContent="スタート";$("toolTimerMinutes").value=10;$("toolTimerDisplay").textContent="10:00";$("toolTimerStatus").textContent="リセットしました"});
+function renderStopwatch(){const ms=stopwatchElapsed+(stopwatchRunning?performance.now()-stopwatchStart:0),tenths=Math.floor(ms/100),secs=Math.floor(tenths/10),mins=Math.floor(secs/60);$("stopwatchDisplay").textContent=fmtClock(mins)+":"+fmtClock(secs%60)+"."+tenths%10}
+$("stopwatchToggle").addEventListener("click",()=>{if(stopwatchRunning){stopwatchElapsed+=performance.now()-stopwatchStart;stopwatchRunning=false;clearInterval(stopwatchHandle);$("stopwatchToggle").textContent="再開"}else{stopwatchStart=performance.now();stopwatchRunning=true;stopwatchHandle=setInterval(renderStopwatch,100);$("stopwatchToggle").textContent="一時停止"}renderStopwatch()});
+$("stopwatchReset").addEventListener("click",()=>{stopwatchRunning=false;stopwatchElapsed=0;clearInterval(stopwatchHandle);$("stopwatchToggle").textContent="スタート";renderStopwatch()});
+function renderWorldClocks(){document.querySelectorAll("[data-zone]").forEach(el=>{try{el.textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:el.dataset.zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date())}catch{el.textContent="--:--:--"}})}
+function notifyDayline(title,body){if("Notification"in window&&Notification.permission==="granted"){try{new Notification(title,{body,tag:"dayline-"+title})}catch{}}else toast(body)}
+function renderAlarms(){const box=$("alarmList");box.replaceChildren();const alarms=state.alarms||[];if(!alarms.length){box.innerHTML='<div class="empty">アラームはまだありません。</div>';return}alarms.forEach(a=>{const row=document.createElement("div");row.className="alarm-row";const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small"),del=document.createElement("button");strong.textContent=a.time;small.textContent=a.label||"DAYLINE Alarm";del.className="btn small";del.textContent="削除";del.addEventListener("click",()=>{state.alarms=state.alarms.filter(x=>x.id!==a.id);save();renderAlarms()});info.append(strong,small);row.append(info,del);box.append(row)})}
+$("alarmForm").addEventListener("submit",async e=>{e.preventDefault();const time=$("alarmTime").value;if(!time)return;if("Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch{}}state.alarms=state.alarms||[];state.alarms.push({id:crypto.randomUUID(),time,label:$("alarmLabel").value.trim(),lastFired:""});$("alarmLabel").value="";save();renderAlarms();toast("アラームを追加しました")});
+function checkAlarms(){if(!state.alarms)return;const now=new Date(),todayKey=today(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");state.alarms.forEach(a=>{if(a.time===hm&&a.lastFired!==todayKey){a.lastFired=todayKey;save();notifyDayline("DAYLINE · "+(a.label||"アラーム"),"設定した時刻になりました。")}})}
+function initTimeTools(){renderWorldClocks();renderAlarms();renderToolTimer();renderStopwatch();setInterval(renderWorldClocks,1000);setInterval(checkAlarms,10000)}
+function notifyAvailability(){if(!("Notification"in window))toast("このブラウザは通知に対応していません")}
+
+updateClock();setInterval(updateClock,1000);updateWeather();setInterval(updateWeather,30*60*1000);applyTheme();document.body.classList.toggle("privacy",!!state.privacy);$("privacyToggle").textContent=state.privacy?"終了":"開始";renderAll();renderMemos();renderMeetingNotes();initTimeTools();
 if(activeSession===null){const savedTimer=localStorage.getItem("dayline-focus-active");if(savedTimer){try{const s=JSON.parse(savedTimer);if(s.end>Date.now()){activeSession=s;deadline=s.end;const duration=Math.max(1,Math.round((s.end-s.start)/60000));activeSession.duration=duration;$("focusStart").disabled=true;$("focusFinish").disabled=false;$("focusState").textContent="FOCUSING";$("focusCaption").textContent=s.title;timer=setInterval(()=>{focusDisplay();if(Date.now()>=deadline)endFocus(false)},1000)}}catch{}}}
 })();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
