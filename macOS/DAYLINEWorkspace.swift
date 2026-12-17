@@ -178,6 +178,94 @@ final class DAYLINEStore: ObservableObject {
         DAYLINEBackup(tasks: tasks, agenda: agenda, focusRecords: focusRecords)
     }
 
+    private func makeInterchange() -> DAYLINEInterchange {
+        let dayFormatter = DateFormatter()
+        dayFormatter.locale = Locale(identifier: "en_US_POSIX")
+        dayFormatter.timeZone = .current
+        dayFormatter.dateFormat = "yyyy-MM-dd"
+        let timeFormatter = DateFormatter()
+        timeFormatter.locale = Locale(identifier: "en_US_POSIX")
+        timeFormatter.timeZone = .current
+        timeFormatter.dateFormat = "HH:mm"
+        return DAYLINEInterchange(
+            schemaVersion: 1,
+            appVersion: "0.2.0",
+            createdAt: ISO8601DateFormatter().string(from: Date()),
+            timezone: TimeZone.current.identifier,
+            locale: Locale.current.identifier,
+            tasks: tasks.map { task in
+                DAYLINEPortableTask(
+                    id: task.id.uuidString,
+                    title: task.title,
+                    day: dayFormatter.string(from: task.createdAt),
+                    done: task.isDone,
+                    detail: task.detail.isEmpty ? nil : task.detail
+                )
+            },
+            events: agenda.map { item in
+                DAYLINEPortableEvent(
+                    id: item.id.uuidString,
+                    day: dayFormatter.string(from: item.startAt),
+                    start: timeFormatter.string(from: item.startAt),
+                    title: item.title,
+                    duration: 60,
+                    note: item.note.isEmpty ? nil : item.note
+                )
+            },
+            sessions: focusRecords.map { record in
+                DAYLINEPortableSession(
+                    id: record.id.uuidString,
+                    title: "集中時間",
+                    start: record.startedAt.timeIntervalSince1970 * 1000,
+                    minutes: max(1, Int((record.duration / 60).rounded()))
+                )
+            },
+            notes: [],
+            alarms: [],
+            theme: "folio",
+            privacy: false
+        )
+    }
+
+    private func importSharedData(_ shared: DAYLINEInterchange) -> ([DAYLINETask], [DAYLINEAgendaItem], [DAYLINEFocusRecord]) {
+        let dayFormatter = DateFormatter()
+        dayFormatter.locale = Locale(identifier: "en_US_POSIX")
+        dayFormatter.timeZone = .current
+        dayFormatter.dateFormat = "yyyy-MM-dd"
+        let eventFormatter = DateFormatter()
+        eventFormatter.locale = Locale(identifier: "en_US_POSIX")
+        eventFormatter.timeZone = .current
+        eventFormatter.dateFormat = "yyyy-MM-dd HH:mm"
+
+        let importedTasks = shared.tasks.map { item in
+            DAYLINETask(
+                id: UUID(uuidString: item.id) ?? UUID(),
+                title: item.title,
+                detail: item.detail ?? "",
+                dueDate: nil,
+                isDone: item.done,
+                createdAt: dayFormatter.date(from: item.day) ?? Date()
+            )
+        }
+        let importedAgenda = shared.events.compactMap { item -> DAYLINEAgendaItem? in
+            guard let date = eventFormatter.date(from: "\(item.day) \(item.start)") else { return nil }
+            return DAYLINEAgendaItem(
+                id: UUID(uuidString: item.id) ?? UUID(),
+                title: item.title,
+                startAt: date,
+                note: item.note ?? ""
+            )
+        }
+        let importedSessions = shared.sessions.map { item in
+            DAYLINEFocusRecord(
+                id: UUID(uuidString: item.id) ?? UUID(),
+                startedAt: Date(timeIntervalSince1970: item.start / 1000),
+                duration: TimeInterval(max(1, item.minutes) * 60)
+            )
+        }
+        return (importedTasks, importedAgenda, importedSessions)
+    }
+
     private func persist() {
         guard !fileURL.path.isEmpty else { return }
         do {
