@@ -71,7 +71,8 @@ DAYLINEは複数の別製品ではなく、ひとつの製品体系として提�
 
 ### 開発版
 - GitHub ActionsのmacOS runnerでビルド。
-- 開発者向けZIPはCI成果物として限定配布し、未署名であることを明記。
+- 開発者向けZIPと未署名PKGをCI成果物として限定配布し、未署名・未公証であることを明記。
+- 開発PKGはDAYLINE.appを/Applications、Screen Saverを/Library/Screen Saversへ配置し、SHA-256チェックサムを同梱。
 - CI成功だけではリリース可と判定しない。実機インストールと設定画面からの起動を確認する。
 
 ### 一般配布版
@@ -127,4 +128,4 @@ DAYLINEは複数の別製品ではなく、ひとつの製品体系として提�
 4. PKG/DMGの配布・署名・公証・更新
 5. Web/Mac/Screenの統合QAと段階公開
 
-現在: ネイティブScreen Saverの初期コードと専用Xcodeターゲット、SwiftUI Macアプリ用Xcodeプロジェクト、時計/タイマー/ストップウォッチ/世界時計/タスク/予定/集中/JSONバックアップ機能を開発ブランチに追加。MacアプリとScreen Saverを同じmacOS CIでビルド・ZIP化するワークフローを追加したが、最新ビルドの成功は未確認。Mac実機テスト、Web/Mac間の移行テスト、署名、公証、正式インストーラーは未完了。
+現在: ネイティブScreen Saverの初期コードと専用Xcodeターゲット、SwiftUI Macアプリ用Xcodeプロジェクト、時計/タイマー/ストップウォッチ/世界時計/タスク/予定/集中/JSONバックアップ機能を開発ブランチに追加。MacアプリとScreen Saverを同じmacOS CIでビルドし、ZIP・開発用PKG・SHA-256を作るワークフローを追加したが、最新ビルドの成功は未確認。Mac実機テスト、Web/Mac間の移行テスト、署名、公証、正式インストーラーは未完了。
