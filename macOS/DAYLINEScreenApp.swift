@@ -37,7 +37,7 @@ struct ClockView: View {
                 TimelineView(.periodic(from: .now, by: 1)) { context in
                     let now = context.date
                     VStack(alignment: horizontalAlignment, spacing: 18) {
-                        Text(now.formatted(date: .omitted, time: hour24 ? (seconds ? .standard : .shortened) : (seconds ? .standard : .shortened)))
+                        Text(formatTime(now))
                             .font(.system(size: fontSize, weight: .ultraLight, design: .rounded))
                             .monospacedDigit()
                             .tracking(-3)
@@ -76,7 +76,7 @@ struct ClockView: View {
         .background(background)
     }
 
-    private var horizontalAlignment: HorizontalAlignment {
+    private func formatTime(_ date: Date) -> String {\n        let formatter = DateFormatter()\n        formatter.locale = Locale(identifier: "en_US_POSIX")\n        formatter.dateFormat = hour24 ? (seconds ? "HH:mm:ss" : "HH:mm") : (seconds ? "h:mm:ss a" : "h:mm a")\n        return formatter.string(from: date)\n    }\n\n    private var horizontalAlignment: HorizontalAlignment {
         alignment == "left" ? .leading : alignment == "right" ? .trailing : .center
     }
     private var frameAlignment: Alignment {
