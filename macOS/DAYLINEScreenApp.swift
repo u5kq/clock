@@ -260,12 +260,14 @@ struct StopwatchView: View {
                     .disabled(isRunning || (accumulated == 0 && laps.isEmpty))
                 }
                 if !laps.isEmpty {
-                    List(Array(laps.enumerated()), id: \.offset) { item in
-                        HStack {
-                            Text("ラップ \(laps.count - index)")
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            Text(stopwatchString(item.element)).monospacedDigit()
+                    List {
+                        ForEach(laps.indices, id: \.self) { index in
+                            HStack {
+                                Text("ラップ \\(laps.count - index)")
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                Text(stopwatchString(laps[index])).monospacedDigit()
+                            }
                         }
                     }
                     .frame(maxWidth: 420, maxHeight: 220)
