@@ -48,3 +48,18 @@
 - Phase 1: Browser screen and requirements (preview branch).
 - Phase 2: Native macOS app source and Xcode packaging.
 - Phase 3: Test on real macOS hardware, accessibility review, signing/notarization, release.
+
+
+## Product-site and workspace evolution
+- A dedicated product landing page lives at `site/index.html`.
+- The existing workspace is extended in place; existing task, timeline, focus, progress, music, memo, and backup features remain.
+- Time Tools include a countdown timer, stopwatch, world clock, and browser-based daily alarms.
+- Screen includes digital/analog/hybrid layouts, timezone selection, typography and appearance controls.
+- Browser alarms are best-effort only while the page is active; they are not guaranteed during sleep, browser termination, or OS notification restrictions.
+- The macOS source is not a signed installer, and the browser Screen is not a native `.saver` module.
+
+## Emergency-information roadmap
+- Live emergency alert ingestion is not implemented.
+- JMA EEW and J-ALERT must be treated as distinct systems and sources.
+- A future integration requires a validated, permitted distribution route, reliable freshness and delivery guarantees, regional filtering, correction/cancellation handling, explicit stale/disconnected states, and extensive testing.
+- DAYLINE emergency information is supplemental and must never be represented as a replacement for carrier emergency alerts, municipal broadcasts, or official instructions.
