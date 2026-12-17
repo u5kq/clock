@@ -161,8 +161,8 @@ struct TimerView: View {
                         }
                         .frame(width: 120)
                     }
-                    .onChange(of: minutes) { _, _ in remaining = configuredDuration }
-                    .onChange(of: seconds) { _, _ in remaining = configuredDuration }
+                    .onChange(of: minutes) { _ in remaining = configuredDuration }
+                    .onChange(of: seconds) { _ in remaining = configuredDuration }
                 }
                 HStack(spacing: 12) {
                     Button(isRunning ? "一時停止" : "スタート") {
@@ -246,12 +246,12 @@ struct StopwatchView: View {
                     .disabled(isRunning || (accumulated == 0 && laps.isEmpty))
                 }
                 if !laps.isEmpty {
-                    List(Array(laps.enumerated()), id: \.offset) { index, lap in
+                    List(Array(laps.enumerated()), id: \.offset) { item in
                         HStack {
                             Text("ラップ \(laps.count - index)")
                                 .foregroundStyle(.secondary)
                             Spacer()
-                            Text(stopwatchString(lap)).monospacedDigit()
+                            Text(stopwatchString(item.element)).monospacedDigit()
                         }
                     }
                     .frame(maxWidth: 420, maxHeight: 220)
