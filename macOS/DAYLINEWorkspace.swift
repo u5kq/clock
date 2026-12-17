@@ -181,6 +181,8 @@ struct WorkspaceTasksView: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
+            TextField("メモ（任意）", text: $detail)
+                .textFieldStyle(.roundedBorder)
             Toggle("完了したタスクも表示", isOn: $showCompleted)
                 .toggleStyle(.switch)
                 .font(.caption)
@@ -253,6 +255,8 @@ struct WorkspaceAgendaView: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
+            TextField("メモ（任意）", text: $note)
+                .textFieldStyle(.roundedBorder)
             if upcoming.isEmpty {
                 VStack(spacing: 8) { Image(systemName: "calendar").font(.largeTitle).foregroundStyle(.secondary); Text("予定はまだありません").font(.headline); Text("予定を追加すると、ここに時系列で表示されます。").font(.caption).foregroundStyle(.secondary) }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -310,7 +314,7 @@ struct WorkspaceFocusView: View {
                     .font(.system(size: 82, weight: .ultraLight, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText())
-                if !isRunning {
+                if sessionStartedAt == nil {
                     Picker("集中時間", selection: $selectedMinutes) {
                         ForEach([15, 25, 45, 60, 90], id: \.self) { minute in
                             Text("\(minute) 分").tag(minute)
@@ -344,6 +348,7 @@ struct WorkspaceFocusView: View {
                         isRunning = false
                         endDate = nil
                         sessionStartedAt = nil
+                        elapsedBeforePause = 0
                         remaining = TimeInterval(selectedMinutes * 60)
                     }
                     .buttonStyle(.bordered)
