@@ -23,6 +23,45 @@ struct DAYLINEFocusRecord: Identifiable, Codable {
     var duration: TimeInterval
 }
 
+private struct DAYLINEPortableTask: Codable {
+    var id: String
+    var title: String
+    var day: String
+    var done: Bool
+    var detail: String?
+}
+
+private struct DAYLINEPortableEvent: Codable {
+    var id: String
+    var day: String
+    var start: String
+    var title: String
+    var duration: Int
+    var note: String?
+}
+
+private struct DAYLINEPortableSession: Codable {
+    var id: String
+    var title: String
+    var start: Double
+    var minutes: Int
+}
+
+private struct DAYLINEInterchange: Codable {
+    var schemaVersion: Int?
+    var appVersion: String?
+    var createdAt: String?
+    var timezone: String?
+    var locale: String?
+    var tasks: [DAYLINEPortableTask]
+    var events: [DAYLINEPortableEvent]
+    var sessions: [DAYLINEPortableSession]
+    var notes: [String]?
+    var alarms: [String]?
+    var theme: String?
+    var privacy: Bool?
+}
+
 private struct DAYLINEBackup: Codable {
     var schemaVersion = 1
     var exportedAt = Date()
