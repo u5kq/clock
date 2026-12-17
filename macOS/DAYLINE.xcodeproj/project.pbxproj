@@ -5,11 +5,13 @@
  objectVersion = 56;
  objects = {
   B20000000000000000000001 = {isa = PBXBuildFile; fileRef = B20000000000000000000011; };
+  B20000000000000000000002 = {isa = PBXBuildFile; fileRef = B20000000000000000000013; };
   B20000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAYLINEScreenApp.swift; sourceTree = "<group>"; };
   B20000000000000000000012 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DAYLINE.app; sourceTree = BUILT_PRODUCTS_DIR; };
-  B20000000000000000000020 = {isa = PBXGroup; children = (B20000000000000000000011, ); sourceTree = "<group>"; };
+  B20000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAYLINEWorkspace.swift; sourceTree = "<group>"; };
+  B20000000000000000000020 = {isa = PBXGroup; children = (B20000000000000000000011, B20000000000000000000013, ); sourceTree = "<group>"; };
   B20000000000000000000021 = {isa = PBXGroup; children = (B20000000000000000000020, B20000000000000000000012, ); sourceTree = "<group>"; };
-  B20000000000000000000030 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000001, ); runOnlyForDeploymentPostprocessing = 0; };
+  B20000000000000000000030 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000001, B20000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
   B20000000000000000000031 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
   B20000000000000000000032 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
   B20000000000000000000040 = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000050; buildPhases = (B20000000000000000000030, B20000000000000000000031, B20000000000000000000032, ); buildRules = (); dependencies = (); name = DAYLINE; productName = DAYLINE; productReference = B20000000000000000000012; productType = "com.apple.product-type.application"; };
