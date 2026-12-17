@@ -33,4 +33,4 @@ See [ScreenSaver/README.md](ScreenSaver/README.md). The Screen Saver is a separa
 
 ## Development artifacts
 
-The GitHub Actions workflow `.github/workflows/build-dayline-mac.yml` builds unsigned ZIP artifacts for testing. Unsigned development artifacts are not a public release and may trigger macOS security warnings. General distribution requires device testing, Developer ID signing, notarization and a verified installer.
+The GitHub Actions workflow `.github/workflows/build-dayline-mac.yml` builds unsigned ZIP artifacts and an unsigned development PKG containing the app and Screen Saver. The PKG installs the app under `/Applications` and the Screen Saver under `/Library/Screen Savers`; installation may require administrator approval. These artifacts are for testing only and may trigger macOS security warnings. General distribution requires device testing, Developer ID signing, notarization and a verified installer.
