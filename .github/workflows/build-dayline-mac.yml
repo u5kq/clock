@@ -1,0 +1,45 @@
+name: Build DAYLINE macOS app and Screen Saver
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "macOS/**"
+      - ".github/workflows/build-dayline-mac.yml"
+  push:
+    branches: [dayline-native-saver, main]
+    paths:
+      - "macOS/**"
+      - ".github/workflows/build-dayline-mac.yml"
+permissions:
+  contents: read
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DAYLINE native macOS app
+        run: |
+          xcodebuild -project macOS/DAYLINE.xcodeproj -scheme DAYLINE -configuration Release -derivedDataPath "$RUNNER_TEMP/dayline-app" CODE_SIGNING_ALLOWED=NO build
+      - name: Package DAYLINE app
+        run: |
+          mkdir -p dist
+          ditto "$RUNNER_TEMP/dayline-app/Build/Products/Release/DAYLINE.app" dist/DAYLINE.app
+          ditto -c -k --sequesterRsrc --keepParent dist/DAYLINE.app dist/DAYLINE-macOS-app-unsigned.zip
+      - name: Build native Screen Saver
+        run: |
+          xcodebuild -project macOS/ScreenSaver/DAYLINESaver.xcodeproj -scheme DAYLINESaver -configuration Release -derivedDataPath "$RUNNER_TEMP/dayline-saver" ARCHS="arm64 x86_64" CODE_SIGNING_ALLOWED=NO build
+      - name: Package Screen Saver
+        run: |
+          ditto "$RUNNER_TEMP/dayline-saver/Build/Products/Release/DAYLINESaver.saver" dist/DAYLINESaver.saver
+          cd dist
+          ditto -c -k --sequesterRsrc --keepParent DAYLINESaver.saver DAYLINE-Screen-Saver-macOS-unsigned.zip
+      - name: Upload unsigned development builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAYLINE-macOS-development-builds
+          path: |
+            dist/DAYLINE-macOS-app-unsigned.zip
+            dist/DAYLINE-Screen-Saver-macOS-unsigned.zip
+          if-no-files-found: error
+          retention-days: 30
