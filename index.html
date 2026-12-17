@@ -43,6 +43,9 @@ body.folio .foot{border-color:#e5e1d8;color:#858b82}
 body.folio .toast{background:#34463b;color:#fff}
 body.folio .music-embed{border-color:#e4e0d7;background:#fffefa}
 body.folio .integration-note{background:#f5f2eb;border-color:#e6e0d5;color:#6e756d}
+.music-intro{margin-bottom:16px}.music-stations{display:grid;gap:16px}.music-station{padding:20px}.music-station-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}.music-station-head h2{font-size:20px;margin:5px 0}.music-station-head p{font-size:11px;color:var(--muted);margin:0}.music-station .music-layout{grid-template-columns:150px minmax(0,1fr);gap:24px}.music-station .record{width:132px}.music-station .music-controls{gap:9px}.music-station .music-controls h3{font-size:16px;margin:0}.music-status{font-size:11px;line-height:1.6;color:var(--muted);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#ffffff05}.music-embed{margin-top:18px}.music-embed iframe{height:352px}.music-embed.compact iframe{height:152px}.music-video-wrap{aspect-ratio:16/9;max-height:560px}.music-video-wrap iframe{width:100%;height:100%;min-height:0}.music-station .field{min-width:0}.music-station input{min-width:0}.music-station .row{flex-wrap:wrap}
+@media(max-width:620px){.music-station{padding:16px}.music-station-head{gap:8px}.music-station-head h2{font-size:18px}.music-station-head>.pill{font-size:9px;white-space:nowrap}.music-station .music-layout{grid-template-columns:1fr;gap:16px}.music-station .record{width:104px}.music-station .music-controls{gap:9px}.music-video-wrap{aspect-ratio:16/9}.music-embed iframe{height:352px}.music-embed.compact iframe{height:152px}}
+@media(prefers-reduced-motion:reduce){.record{animation:none!important}}
 .music-embed{width:100%;border:1px solid var(--line);border-radius:12px;background:#101110;overflow:hidden;min-height:152px}
 .music-embed iframe{display:block;width:100%;border:0;min-height:152px}
 .integration-note{border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:11px;line-height:1.8;color:var(--muted);background:#ffffff04}
@@ -119,21 +122,35 @@ body.folio .integration-note{background:#f5f2eb;border-color:#e6e0d5;color:#6e75
 </section>
 <section class="page" id="page-music">
  <div class="pagehead"><div><div class="eyebrow">SOUND FOR YOUR DESK</div><h1>Music</h1></div><span class="pill">SPOTIFY + YOUTUBE</span></div>
- 
- <article class="card" style="margin-bottom:14px">
-  <div class="card-head"><h2>SPOTIFY · YOUR SOUND</h2><span class="pill">OFFICIAL EMBED</span></div>
-  <div class="music-layout">
-   <div class="record" aria-hidden="true"><div class="record-label">folio.<br>sounds</div></div>
-   <div class="music-controls">
-    <h2>好きな音楽を、いつものデスクに。</h2>
-    <p class="notice">Spotifyの曲・アルバム・プレイリスト・ポッドキャストの共有リンクを貼り付けて再生できます。Spotify公式の埋め込みプレーヤーを使用し、パスワードやアクセストークンはDAYLINEに保存しません。</p>
-    <form id="spotifyForm"><div class="field"><label for="spotifyUrl">SPOTIFY SHARE LINK</label><input id="spotifyUrl" type="url" placeholder="https://open.spotify.com/playlist/…" required></div><div class="row" style="margin-top:10px"><button class="btn primary" type="submit">Spotifyをセット</button><button class="btn" type="button" id="spotifyClear">クリア</button></div></form>
-    <div class="tiny muted" id="spotifyStatus" role="status">Spotifyリンクはまだ設定されていません。</div>
+ <div class="integration-note music-intro">お気に入りの音楽をDAYLINEにまとめて。SpotifyとYouTubeの公式プレーヤーを使い、再生・音量・曲送りは各プレーヤー側で操作できます。<strong>リンクを設定すると、このタブ内にプレーヤーを表示します。</strong></div>
+ <div class="music-stations">
+  <article class="card music-station">
+   <div class="music-station-head"><div><span class="eyebrow">01 / SPOTIFY</span><h2>Spotify Library</h2><p>曲・アルバム・プレイリスト・ポッドキャスト</p></div><span class="pill">OFFICIAL EMBED</span></div>
+   <div class="music-layout">
+    <div class="record" aria-hidden="true"><div class="record-label">folio.<br>sounds</div></div>
+    <div class="music-controls">
+     <h3>いつもの音楽を、ここに。</h3>
+     <p class="notice">Spotifyの共有リンクを貼り付けてください。Spotify公式の埋め込みプレーヤーを表示します。ログイン情報やアクセストークンは保存しません。</p>
+     <form id="spotifyForm"><div class="field"><label for="spotifyUrl">SPOTIFY SHARE LINK</label><input id="spotifyUrl" type="url" placeholder="https://open.spotify.com/playlist/…" required></div><div class="row" style="margin-top:10px"><button class="btn primary" type="submit">プレーヤーを表示</button><button class="btn" type="button" id="spotifyClear">クリア</button></div></form>
+     <div class="music-status" id="spotifyStatus" role="status">Spotifyリンクはまだ設定されていません。</div>
+    </div>
    </div>
-  </div>
-  <div id="spotifyEmbedWrap" class="music-embed hidden" style="margin-top:18px"><iframe id="spotifyEmbed" title="Spotifyプレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
- </article>
- <article class="card"><div class="music-layout"><div class="record" id="record"><div class="record-label">DAYLINE<br>SELECT</div></div><div class="music-controls"><h2>デスクに音楽を。</h2><p class="notice">YouTube または YouTube Music の共有リンクを入力してください。埋め込みが許可されているコンテンツを再生できます。</p><form id="musicForm"><div class="field"><label for="musicUrl">SHARE LINK</label><input id="musicUrl" type="url" placeholder="https://music.youtube.com/watch?v=…" required></div><div class="row" style="margin-top:10px"><button class="btn primary">選曲する</button><button class="btn" type="button" id="musicStop">停止</button></div></form><div class="tiny muted" id="musicStatus">曲は選択されていません。</div></div></div><div id="playerWrap" class="hidden" style="margin-top:20px"><iframe id="musicPlayer" class="player" title="YouTube 音楽プレーヤー" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>
+   <div id="spotifyEmbedWrap" class="music-embed hidden"><iframe id="spotifyEmbed" title="Spotifyプレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </article>
+  <article class="card music-station">
+   <div class="music-station-head"><div><span class="eyebrow">02 / YOUTUBE</span><h2>YouTube Music</h2><p>YouTube・YouTube Musicの動画やプレイリスト</p></div><span class="pill">EMBED PLAYER</span></div>
+   <div class="music-layout">
+    <div class="record" id="record"><div class="record-label">DAYLINE<br>SELECT</div></div>
+    <div class="music-controls">
+     <h3>動画もプレイリストも。</h3>
+     <p class="notice">YouTubeまたはYouTube Musicの共有リンクを入力してください。埋め込みが許可されているコンテンツを再生できます。</p>
+     <form id="musicForm"><div class="field"><label for="musicUrl">YOUTUBE SHARE LINK</label><input id="musicUrl" type="url" placeholder="https://music.youtube.com/watch?v=…" required></div><div class="row" style="margin-top:10px"><button class="btn primary" type="submit">プレーヤーを表示</button><button class="btn" type="button" id="musicStop">停止・クリア</button></div></form>
+     <div class="music-status" id="musicStatus" role="status">YouTubeリンクはまだ設定されていません。</div>
+    </div>
+   </div>
+   <div id="playerWrap" class="hidden music-video-wrap"><iframe id="musicPlayer" class="player" title="YouTube 音楽プレーヤー" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </article>
+ </div>
 </section>
 <section class="page" id="page-tools">
  <div class="pagehead"><div><div class="eyebrow">TIME UTILITIES</div><h1>Time tools</h1></div><span class="pill">LOCAL · BROWSER</span></div>
@@ -238,19 +255,19 @@ $("focusFinish").addEventListener("click",()=>endFocus(true));
 function updateWeather(){fetch("https://api.open-meteo.com/v1/forecast?latitude=35.5308&longitude=139.7036&current=temperature_2m,weather_code&timezone=Asia%2FTokyo",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{const code=d.current.weather_code;const label=code===0?"快晴":code<=3?"晴れ・くもり":code<=48?"霧":code<=67?"雨":code<=77?"雪":code<=82?"にわか雨":"雷雨";$("weather").textContent="川崎市 · "+label+" "+Math.round(d.current.temperature_2m)+"°C"}).catch(()=>$("weather").textContent="川崎市 · 天気情報なし")}
 
 function spotifyEmbed(value){try{const u=new URL(value);if(u.protocol!=="https:"||u.hostname!=="open.spotify.com")return null;const parts=u.pathname.split("/").filter(Boolean);const idx=parts.findIndex(x=>["track","album","playlist","artist","show","episode"].includes(x));if(idx<0||!parts[idx+1]||! /^[A-Za-z0-9]+$/.test(parts[idx+1]))return null;return "https://open.spotify.com/embed/"+parts[idx]+"/"+parts[idx+1]+"?utm_source=generator"}catch{return null}}
-$("spotifyForm").addEventListener("submit",e=>{e.preventDefault();const src=spotifyEmbed($("spotifyUrl").value.trim());if(!src){toast("Spotify公式の共有リンクを確認してください");return}$("spotifyEmbed").src=src;$("spotifyEmbedWrap").classList.remove("hidden");$("spotifyStatus").textContent="Spotify公式プレーヤーを読み込みました。再生はプレーヤー内で操作できます。";try{sessionStorage.setItem("dayline-spotify-link",$("spotifyUrl").value.trim())}catch{}});
-$("spotifyClear").addEventListener("click",()=>{$("spotifyEmbed").src="";$("spotifyEmbedWrap").classList.add("hidden");$("spotifyUrl").value="";$("spotifyStatus").textContent="Spotifyリンクをクリアしました。";try{sessionStorage.removeItem("dayline-spotify-link")}catch{}});
+$("spotifyForm").addEventListener("submit",e=>{e.preventDefault();const src=spotifyEmbed($("spotifyUrl").value.trim());if(!src){toast("Spotify公式の共有リンクを確認してください");return}$("spotifyEmbed").src=src;$("spotifyEmbedWrap").classList.toggle("compact",src.includes("/embed/track/"));$("spotifyEmbedWrap").classList.remove("hidden");$("spotifyStatus").textContent="Spotify公式プレーヤーを表示しました。再生・音量・曲送りはプレーヤー内で操作できます。";try{sessionStorage.setItem("dayline-spotify-link",$("spotifyUrl").value.trim())}catch{}});
+$("spotifyClear").addEventListener("click",()=>{$("spotifyEmbed").src="";$("spotifyEmbedWrap").classList.add("hidden");$("spotifyEmbedWrap").classList.remove("compact");$("spotifyUrl").value="";$("spotifyStatus").textContent="Spotifyリンクをクリアしました。";try{sessionStorage.removeItem("dayline-spotify-link")}catch{}});
 try{const savedSpotify=sessionStorage.getItem("dayline-spotify-link");if(savedSpotify){$("spotifyUrl").value=savedSpotify;const src=spotifyEmbed(savedSpotify);if(src){$("spotifyEmbed").src=src;$("spotifyEmbedWrap").classList.remove("hidden");$("spotifyStatus").textContent="このタブで前回選んだSpotifyリンクです。"}}}catch{}
 
 function youtubeEmbed(value){try{const u=new URL(value);if(u.protocol!=="https:"||!["youtube.com","www.youtube.com","music.youtube.com","m.youtube.com","youtu.be"].includes(u.hostname))return null;let id=u.hostname==="youtu.be"?u.pathname.slice(1):u.searchParams.get("v");const list=u.searchParams.get("list");if(!id&&!list)return null;let path=id?"https://www.youtube.com/embed/"+encodeURIComponent(id):"https://www.youtube.com/embed/videoseries";if(list)path+="?list="+encodeURIComponent(list);return path}catch{return null}}
-$("musicForm").addEventListener("submit",e=>{e.preventDefault();const url=youtubeEmbed($("musicUrl").value.trim());if(!url){toast("YouTubeの共有リンクを確認してください");return}playerUrl=url;$("musicPlayer").src=url+(url.includes("?")?"&":"?")+"autoplay=1&playsinline=1";$("playerWrap").classList.remove("hidden");$("record").classList.add("playing");$("musicStatus").textContent="プレーヤーを読み込みました。再生ボタンを押してください。";toast("曲をセットしました")});
+$("musicForm").addEventListener("submit",e=>{e.preventDefault();const url=youtubeEmbed($("musicUrl").value.trim());if(!url){toast("YouTubeの共有リンクを確認してください");return}playerUrl=url;$("musicPlayer").src=url+(url.includes("?")?"&":"?")+"autoplay=1&playsinline=1";$("playerWrap").classList.remove("hidden");$("record").classList.add("playing");$("musicStatus").textContent="YouTubeプレーヤーを表示しました。再生・音量・曲送りはプレーヤー内で操作できます。";toast("曲をセットしました")});
 $("musicStop").addEventListener("click",()=>{$("musicPlayer").src="";$("playerWrap").classList.add("hidden");$("record").classList.remove("playing");$("musicStatus").textContent="再生を停止しました。"});
 $("themeToggle").addEventListener("click",()=>{state.theme=state.theme==="dark"?"folio":"dark";applyTheme();save()});
 function applyTheme(){document.body.classList.toggle("folio",state.theme!=="dark");document.body.classList.remove("light");$("themeToggle").textContent=state.theme==="dark"?"folioカラーに切り替え":"ダークに切り替え"}
 $("privacyToggle").addEventListener("click",()=>{state.privacy=!state.privacy;document.body.classList.toggle("privacy",state.privacy);$("privacyToggle").textContent=state.privacy?"終了":"開始";toast(state.privacy?"簡易プライバシーモード":"通常表示")});
 $("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="DAYLINE-backup-"+today()+".json";a.click();URL.revokeObjectURL(url);toast("データを書き出しました")});
 $("importButton").addEventListener("click",()=>$("importFile").click());
-$("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const v=JSON.parse(await file.text());if(!v||!Array.isArray(v.tasks)||!Array.isArray(v.events)||!Array.isArray(v.sessions))throw Error();state={...fresh(),...v};save();applyTheme();renderAll();toast("データを読み込みました")}catch{toast("DAYLINEのバックアップファイルではありません")}e.target.value=""});
+$("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const v=JSON.parse(await file.text());if(!v||typeof v!=="object"||!Array.isArray(v.tasks)||!Array.isArray(v.events)||!Array.isArray(v.sessions))throw Error();if(!confirm("現在この端末に保存されているDAYLINEデータを、読み込むバックアップで置き換えますか？先に現在のデータを書き出すことをおすすめします。")){e.target.value="";return}state={...fresh(),...v};save();applyTheme();renderAll();toast("データを読み込みました")}catch{toast("DAYLINEのバックアップファイルではありません")}e.target.value=""});
 $("clearData").addEventListener("click",()=>{if(!confirm("この端末に保存したタスク・予定・集中記録をすべて削除しますか？"))return;state=fresh();save();applyTheme();renderAll();toast("端末内データを削除しました")});
 
 const memoDB=new Promise((resolve,reject)=>{const req=indexedDB.open("dayline-voice-memos",1);req.onupgradeneeded=()=>req.result.createObjectStore("memos",{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});

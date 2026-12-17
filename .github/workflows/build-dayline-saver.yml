@@ -1,0 +1,44 @@
+name: Build DAYLINE Screen Saver
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "macOS/ScreenSaver/**"
+      - ".github/workflows/build-dayline-saver.yml"
+  push:
+    branches: [dayline-native-saver, main]
+    paths:
+      - "macOS/ScreenSaver/**"
+      - ".github/workflows/build-dayline-saver.yml"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build universal Screen Saver bundle
+        run: |
+          xcodebuild \
+            -project macOS/ScreenSaver/DAYLINESaver.xcodeproj \
+            -scheme DAYLINESaver \
+            -configuration Release \
+            -derivedDataPath "$RUNNER_TEMP/dayline-build" \
+            ARCHS="arm64 x86_64" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package installer bundle
+        run: |
+          mkdir -p dist
+          ditto "$RUNNER_TEMP/dayline-build/Build/Products/Release/DAYLINESaver.saver" dist/DAYLINESaver.saver
+          cd dist
+          ditto -c -k --sequesterRsrc --keepParent DAYLINESaver.saver DAYLINE-Screen-Saver-macOS.zip
+      - name: Upload installable bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAYLINE-Screen-Saver-macOS
+          path: dist/DAYLINE-Screen-Saver-macOS.zip
+          if-no-files-found: error
+          retention-days: 30

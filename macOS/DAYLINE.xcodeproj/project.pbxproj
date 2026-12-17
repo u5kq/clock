@@ -1,0 +1,27 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  B20000000000000000000001 = {isa = PBXBuildFile; fileRef = B20000000000000000000011; };
+  B20000000000000000000002 = {isa = PBXBuildFile; fileRef = B20000000000000000000013; };
+  B20000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAYLINEScreenApp.swift; sourceTree = "<group>"; };
+  B20000000000000000000012 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DAYLINE.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  B20000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DAYLINEWorkspace.swift; sourceTree = "<group>"; };
+  B20000000000000000000020 = {isa = PBXGroup; children = (B20000000000000000000011, B20000000000000000000013, ); sourceTree = "<group>"; };
+  B20000000000000000000021 = {isa = PBXGroup; children = (B20000000000000000000020, B20000000000000000000012, ); sourceTree = "<group>"; };
+  B20000000000000000000030 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B20000000000000000000001, B20000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
+  B20000000000000000000031 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  B20000000000000000000032 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  B20000000000000000000040 = {isa = PBXNativeTarget; buildConfigurationList = B20000000000000000000050; buildPhases = (B20000000000000000000030, B20000000000000000000031, B20000000000000000000032, ); buildRules = (); dependencies = (); name = DAYLINE; productName = DAYLINE; productReference = B20000000000000000000012; productType = "com.apple.product-type.application"; };
+  B20000000000000000000041 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; }; buildConfigurationList = B20000000000000000000051; compatibilityVersion = "Xcode 14.0"; developmentRegion = ja; hasScannedForEncodings = 0; knownRegions = (ja, en, Base, ); mainGroup = B20000000000000000000021; productRefGroup = B20000000000000000000021; projectDirPath = ""; projectRoot = ""; targets = (B20000000000000000000040, ); };
+  B20000000000000000000050 = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000060, B20000000000000000000061, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  B20000000000000000000051 = {isa = XCConfigurationList; buildConfigurations = (B20000000000000000000062, B20000000000000000000063, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  B20000000000000000000060 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = DAYLINE; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_NSHighResolutionCapable = YES; MACOSX_DEPLOYMENT_TARGET = 13.0; PRODUCT_BUNDLE_IDENTIFIER = jp.forio.dayline; PRODUCT_NAME = DAYLINE; SWIFT_VERSION = 5.0; }; name = Debug; };
+  B20000000000000000000061 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = DAYLINE; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_NSHighResolutionCapable = YES; MACOSX_DEPLOYMENT_TARGET = 13.0; PRODUCT_BUNDLE_IDENTIFIER = jp.forio.dayline; PRODUCT_NAME = DAYLINE; SWIFT_VERSION = 5.0; }; name = Release; };
+  B20000000000000000000062 = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 13.0; }; name = Debug; };
+  B20000000000000000000063 = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 13.0; }; name = Release; };
+ };
+ rootObject = B20000000000000000000041;
+}
