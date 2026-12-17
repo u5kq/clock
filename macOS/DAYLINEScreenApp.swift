@@ -76,7 +76,14 @@ struct ClockView: View {
         .background(background)
     }
 
-    private func formatTime(_ date: Date) -> String {\n        let formatter = DateFormatter()\n        formatter.locale = Locale(identifier: "en_US_POSIX")\n        formatter.dateFormat = hour24 ? (seconds ? "HH:mm:ss" : "HH:mm") : (seconds ? "h:mm:ss a" : "h:mm a")\n        return formatter.string(from: date)\n    }\n\n    private var horizontalAlignment: HorizontalAlignment {
+    private func formatTime(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = hour24 ? (seconds ? "HH:mm:ss" : "HH:mm") : (seconds ? "h:mm:ss a" : "h:mm a")
+        return formatter.string(from: date)
+    }
+
+    private var horizontalAlignment: HorizontalAlignment {
         alignment == "left" ? .leading : alignment == "right" ? .trailing : .center
     }
     private var frameAlignment: Alignment {
