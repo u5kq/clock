@@ -148,8 +148,8 @@ body.folio .integration-note{background:#f5f2eb;border-color:#e6e0d5;color:#6e75
   <article class="card">
    <div class="card-head"><h2>STOPWATCH</h2><span class="tiny muted">ストップウォッチ</span></div>
    <div class="digits" id="stopwatchDisplay" style="margin:18px 0">00:00.0</div>
-   <div class="row"><button class="btn primary" id="stopwatchToggle">スタート</button><button class="btn" id="stopwatchReset">リセット</button></div>
-   <p class="notice">ラップ計測は次のアップデートで追加予定。</p>
+   <div class="row"><button class="btn primary" id="stopwatchToggle">スタート</button><button class="btn" id="stopwatchLap" disabled>ラップ</button><button class="btn" id="stopwatchReset">リセット</button></div>
+   <div class="tiny muted" style="margin-top:14px">LAP HISTORY</div><ol id="stopwatchLaps" class="timeline-list" aria-live="polite"><li class="empty">計測を開始するとラップを記録できます。</li></ol>
   </article>
  </div>
  <article class="card" style="margin-top:14px">
@@ -264,14 +264,17 @@ $("saveMeetingNote").addEventListener("click",()=>{const text=$("meetingNote").v
 
 // DAYLINE Time Tools — local-only utilities.
 let toolTimerEnd=0,toolTimerHandle=null,toolTimerPaused=0,toolTimerRunning=false;
-let stopwatchStart=0,stopwatchElapsed=0,stopwatchHandle=null,stopwatchRunning=false;
+let stopwatchStart=0,stopwatchElapsed=0,stopwatchHandle=null,stopwatchRunning=false,stopwatchLaps=[],stopwatchLastLap=0;
 const fmtClock=n=>String(Math.floor(n)).padStart(2,"0");
 function renderToolTimer(){const left=Math.max(0,Math.ceil((toolTimerEnd-Date.now())/1000));$("toolTimerDisplay").textContent=fmtClock(left/60)+":"+fmtClock(left%60);if(left<=0&&toolTimerRunning){clearInterval(toolTimerHandle);toolTimerRunning=false;$("toolTimerStart").textContent="スタート";$("toolTimerStatus").textContent="タイマーが終了しました。";notifyDayline("DAYLINE タイマー","設定した時間が終了しました。");}}
 $("toolTimerStart").addEventListener("click",()=>{if(toolTimerRunning){toolTimerPaused=Math.max(0,Math.ceil((toolTimerEnd-Date.now())/1000));clearInterval(toolTimerHandle);toolTimerRunning=false;$("toolTimerStart").textContent="再開";$("toolTimerStatus").textContent="一時停止中";return}const seconds=toolTimerPaused||Math.max(1,Math.min(999,Number($("toolTimerMinutes").value)||10))*60;toolTimerEnd=Date.now()+seconds*1000;toolTimerPaused=0;toolTimerRunning=true;$("toolTimerStart").textContent="一時停止";$("toolTimerStatus").textContent="カウントダウン中";renderToolTimer();toolTimerHandle=setInterval(renderToolTimer,250)});
 $("toolTimerReset").addEventListener("click",()=>{clearInterval(toolTimerHandle);toolTimerRunning=false;toolTimerPaused=0;$("toolTimerStart").textContent="スタート";$("toolTimerMinutes").value=10;$("toolTimerDisplay").textContent="10:00";$("toolTimerStatus").textContent="リセットしました"});
-function renderStopwatch(){const ms=stopwatchElapsed+(stopwatchRunning?performance.now()-stopwatchStart:0),tenths=Math.floor(ms/100),secs=Math.floor(tenths/10),mins=Math.floor(secs/60);$("stopwatchDisplay").textContent=fmtClock(mins)+":"+fmtClock(secs%60)+"."+tenths%10}
+function formatStopwatch(ms){const t=Math.floor(ms/100),s=Math.floor(t/10),m=Math.floor(s/60);return fmtClock(m)+":"+fmtClock(s%60)+"."+t%10}
+function renderStopwatch(){const ms=stopwatchElapsed+(stopwatchRunning?performance.now()-stopwatchStart:0);$("stopwatchDisplay").textContent=formatStopwatch(ms);$("stopwatchLap").disabled=!stopwatchRunning}
+function renderStopwatchLaps(){const box=$("stopwatchLaps");box.replaceChildren();if(!stopwatchLaps.length){const empty=document.createElement("li");empty.className="empty";empty.textContent="計測を開始するとラップを記録できます。";box.append(empty);return}stopwatchLaps.forEach((lap,index)=>{const item=document.createElement("li");item.className="event";const label=document.createElement("strong"),total=document.createElement("span"),split=document.createElement("small");label.textContent="LAP "+String(index+1).padStart(2,"0");total.textContent=formatStopwatch(lap.total);split.textContent="区間 "+formatStopwatch(lap.split);item.append(label,total,split);box.append(item)})}
 $("stopwatchToggle").addEventListener("click",()=>{if(stopwatchRunning){stopwatchElapsed+=performance.now()-stopwatchStart;stopwatchRunning=false;clearInterval(stopwatchHandle);$("stopwatchToggle").textContent="再開"}else{stopwatchStart=performance.now();stopwatchRunning=true;stopwatchHandle=setInterval(renderStopwatch,100);$("stopwatchToggle").textContent="一時停止"}renderStopwatch()});
-$("stopwatchReset").addEventListener("click",()=>{stopwatchRunning=false;stopwatchElapsed=0;clearInterval(stopwatchHandle);$("stopwatchToggle").textContent="スタート";renderStopwatch()});
+$("stopwatchLap").addEventListener("click",()=>{if(!stopwatchRunning)return;const total=stopwatchElapsed+performance.now()-stopwatchStart;stopwatchLaps.unshift({total,split:total-stopwatchLastLap});stopwatchLastLap=total;renderStopwatchLaps()});
+$("stopwatchReset").addEventListener("click",()=>{stopwatchRunning=false;stopwatchElapsed=0;stopwatchLastLap=0;stopwatchLaps=[];clearInterval(stopwatchHandle);$("stopwatchToggle").textContent="スタート";renderStopwatch();renderStopwatchLaps()});
 function renderWorldClocks(){document.querySelectorAll("[data-zone]").forEach(el=>{try{el.textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:el.dataset.zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date())}catch{el.textContent="--:--:--"}})}
 function notifyDayline(title,body){if("Notification"in window&&Notification.permission==="granted"){try{new Notification(title,{body,tag:"dayline-"+title})}catch{}}else toast(body)}
 function renderAlarms(){const box=$("alarmList");box.replaceChildren();const alarms=state.alarms||[];if(!alarms.length){box.innerHTML='<div class="empty">アラームはまだありません。</div>';return}alarms.forEach(a=>{const row=document.createElement("div");row.className="alarm-row";const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small"),del=document.createElement("button");strong.textContent=a.time;small.textContent=a.label||"DAYLINE Alarm";del.className="btn small";del.textContent="削除";del.addEventListener("click",()=>{state.alarms=state.alarms.filter(x=>x.id!==a.id);save();renderAlarms()});info.append(strong,small);row.append(info,del);box.append(row)})}
