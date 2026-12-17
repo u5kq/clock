@@ -44,8 +44,10 @@ final class DAYLINEStore: ObservableObject {
         let folder = base.appendingPathComponent("DAYLINE", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         fileURL = folder.appendingPathComponent("workspace.json")
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
         if let data = try? Data(contentsOf: fileURL),
-           let backup = try? JSONDecoder().decode(DAYLINEBackup.self, from: data),
+           let backup = try? decoder.decode(DAYLINEBackup.self, from: data),
            backup.schemaVersion == 1 {
             tasks = backup.tasks
             agenda = backup.agenda
@@ -153,13 +155,6 @@ private extension JSONEncoder {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
         return encoder
-    }
-}
-
-private extension JSONDecoder {
-    convenience init() {
-        self.init()
-        dateDecodingStrategy = .iso8601
     }
 }
 
