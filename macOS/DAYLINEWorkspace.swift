@@ -131,7 +131,7 @@ final class DAYLINEStore: ObservableObject {
         panel.allowedContentTypes = [.json]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
-            let data = try JSONEncoder.pretty.encode(makeBackup())
+            let data = try JSONEncoder.pretty.encode(makeInterchange())
             try data.write(to: url, options: .atomic)
         } catch {
             showFileError("バックアップを書き出せませんでした", error: error)
